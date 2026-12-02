@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import { melbNow, due, csvRows, jobsFromGrid, tabNames, addDays, invoiceWeekStart, mergePrefs } from './logic.mjs';
 import { syncCalendar } from './calendar.mjs';
 import { syncICloud } from './icloud.mjs';
+import { sheetExtras } from './sheetnotes.mjs';
+import crypto from 'node:crypto';
 
 const VAPID_PUBLIC = 'BL4N88QauaPsao5-d21dYEzxsA1ZJ_Tk-8j8R6XrFJeEqLfQb2qHCJWft4BPxa4Mk9KI7GF6rOyYQY7HG8IreJE';
 const sa = process.env.FIREBASE_SERVICE_ACCOUNT, vpriv = process.env.VAPID_PRIVATE_KEY;
@@ -18,7 +20,7 @@ const db = admin.firestore();
 const now = melbNow(process.env.FAKE_NOW ? new Date(process.env.FAKE_NOW) : new Date());
 
 const money = n => '$' + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const sheetCache = new Map();
+const sheetCache = new Map(); const extrasCache = new Map();
 async function sheetJobs(link) {
   const m = String(link || '').match(/\/d\/(?:e\/)?([a-zA-Z0-9_-]{20,})/); if (!m) return null; const id = m[1];
   if (sheetCache.has(id)) return sheetCache.get(id);
@@ -49,6 +51,16 @@ for (const u of users.docs) {
     const [settingsSnap, invSnap, pushSnap, stateSnap] = await Promise.all([ref.collection('private').doc('settings').get(), ref.collection('invoices').select('weekStart').get(), ref.collection('push').get(), ref.collection('server').doc('state').get()]);
     const settings = settingsSnap.exists ? settingsSnap.data() : {};
     const jobs = await sheetJobs(settings.sheetLink); if (!jobs) continue; people++;
+    // cell notes and links on the run sheet, for the app (once per sheet each run; saved only when they change)
+    try {
+      let ex = extrasCache.get(settings.sheetLink);
+      if (!ex) { const d0 = new Date(now.iso + 'T00:00:00Z'); const months = [-1, 0, 1].map(k => { const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + k, 1)); return [d.getUTCFullYear(), d.getUTCMonth()]; });
+        try { ex = await sheetExtras({ sa: SA, link: settings.sheetLink, months }); } catch (e) { ex = { error: e.code || 'failed', jobs: {} }; } extrasCache.set(settings.sheetLink, ex); }
+      const h = crypto.createHash('sha1').update(JSON.stringify(ex)).digest('hex').slice(0, 16);
+      const xr = ref.collection('private').doc('sheetx'); const cur = await xr.get();
+      if (!cur.exists || cur.data().h !== h) await xr.set({ h, at: Date.now(), error: ex.error || '', jobs: ex.jobs || {} });
+      if (ex.error) console.log('sheet notes:', ex.error);
+    } catch (e) { console.log('sheet notes: could not save'); }
     const plans = {};
     for (const d of [now.iso, addDays(now.iso, -1)]) { const p = await ref.collection('private').doc('plan-' + d).get(); if (p.exists) { try { plans[d] = JSON.parse(p.data().json || 'null'); } catch (e) {} } }
     const st = stateSnap.exists ? stateSnap.data() : {};

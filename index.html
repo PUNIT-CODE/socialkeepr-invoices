@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3ELbdfyEE78if0ej253rDGvZLq7IIPVmOCT6CxY5w5U=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4sLjt97Q0umdo0poO8M1YGnBnhSIsLvDYzRQKeynwj4=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -112,6 +112,64 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 @media (max-width: 899px) { :root[data-theme="dark"] { --glass: color-mix(in srgb, var(--panel) 52%, transparent); --glass-edge: rgba(255,255,255,.14); --glass-shine: rgba(255,255,255,.16); --glass-shadow: 0 10px 34px rgba(0,0,0,.5); } }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .side, .tabbar, .tabs, .tabplus, .scrim { transition: none !important; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { @media (max-width: 899px) { .glass, .mtop { background: var(--panel); } .side { background: var(--side) !important; } } }
+
+
+/* booth type up front: GLAM pink, PRINTSY blue, anything unusual called out */
+:root { --glam: #c2187f; --printsy: #2563c9; }
+.stylebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; color: #fff; font-size: 14px; margin: 2px 0 4px; }
+.stylebar b { font-size: 18px; letter-spacing: .06em; } .stylebar > span:not(.bdx) { opacity: .9; }
+.stylebar.glam { background: var(--glam); } .stylebar.printsy { background: var(--printsy); } .stylebar.other { background: #6b6273; }
+.stylebar .bdx { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+.stylebar .bdx .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); display: inline-block; }
+.stylebar.odd { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--glam); animation: oddPulse 1.6s ease-in-out 3; } .stylebar.printsy.odd { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--printsy); }
+.stylebar .oddt { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .05em; background: #fff; color: #111; padding: 3px 8px; border-radius: 999px; opacity: 1 !important; }
+@keyframes oddPulse { 50% { transform: scale(1.015); } }
+.job.st-glam { border-left-color: var(--glam) !important; } .job.st-printsy { border-left-color: var(--printsy) !important; } .job.odd { border-left-width: 8px; }
+/* notes and links copied from the run sheet */
+.sxbox { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #f6c344 16%, var(--panel)); border: 1px solid color-mix(in srgb, #f6c344 55%, var(--line)); }
+.sxbox.hot { background: color-mix(in srgb, #f29900 22%, var(--panel)); border-color: #f29900; }
+.sxh { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+.sxhot { background: #b3261e; color: #fff; border-radius: 999px; padding: 2px 8px; text-transform: none; letter-spacing: 0; }
+.sxn { margin: 4px 0; font-size: 15px; line-height: 1.4; } .sxn span { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 8px; text-transform: uppercase; letter-spacing: .03em; }
+.sxlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sxlinks a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: 14px; font-weight: 600; }
+.sxlinks a em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; } .sxlinks a svg { color: var(--accent); }
+.tag.notetag { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, #f6c344 30%, var(--panel)); color: var(--fg); }
+/* sheet view: easier to scan */
+.gsheet .c-time { white-space: nowrap; } .gsheet .c-time b { font-size: 14px; } .gsheet .c-time span { color: var(--muted); }
+.gsheet .stylechip { padding: 3px 10px; font-size: 13px; letter-spacing: .05em; color: #fff; }
+.gsheet td .stylechip.glam { background: var(--glam); color: #fff; } .gsheet td .stylechip.printsy { background: var(--printsy); color: #fff; }
+.gsheet .stylechip.odd { outline: 2px solid #111; outline-offset: 2px; animation: oddPulse 1.6s ease-in-out 3; }
+.gsheet tr.st-glam > .c-n { background: var(--glam); color: #fff; } .gsheet tr.st-printsy > .c-n { background: var(--printsy); color: #fff; }
+.gsheet tr.odd > td:not(.c-n), .gsheet tr.odd > th { background: color-mix(in srgb, var(--glam) 9%, var(--panel)); }
+.gsheet tr.odd.st-printsy > td:not(.c-n), .gsheet tr.odd.st-printsy > th { background: color-mix(in srgb, var(--printsy) 9%, var(--panel)); }
+.gsheet td.hasnote, .gsheet th.hasnote { position: relative; } .gsheet td.hasnote::after, .gsheet th.hasnote::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent #e37400 transparent transparent; }
+.gsheet td.hasnote.hot::after { border-width: 0 12px 12px 0; border-color: transparent #d93025 transparent transparent; }
+.gsheet .cellink { display: inline-grid; place-items: center; width: 24px; height: 22px; margin-left: 6px; vertical-align: middle; border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+/* analytics */
+.anlink { float: right; font-size: 14px; font-weight: 600; }
+.anl2 .card { min-width: 0; }
+.donutwrap { display: grid; place-items: center; padding: 4px 0 8px; } .donut { width: min(260px, 100%); height: auto; overflow: visible; }
+.dseg { cursor: pointer; transition: opacity .25s, stroke-width .25s; animation: dIn .9s cubic-bezier(.2,.8,.2,1) both; } .dseg.dim { opacity: .2; } .dseg.on { stroke-width: 38px; }
+.dseg:focus-visible { outline: none; stroke: var(--fg); }
+@keyframes dIn { from { stroke-dasharray: 0 999; } }
+.dc1 { font-size: 12px; fill: var(--muted); } .dc2 { font: 700 18px var(--font-num, inherit); fill: var(--fg); } .dc3 { font-size: 11px; fill: var(--muted); }
+.legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.legend button { width: 100%; display: grid; grid-template-columns: 14px 1fr auto 42px; gap: 10px; align-items: center; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.legend button[aria-pressed="true"] { background: var(--field); } .legend button:hover { background: var(--field); }
+.legend i { width: 12px; height: 12px; border-radius: 4px; } .legend b { font-variant-numeric: tabular-nums; } .legend em { font-style: normal; color: var(--muted); text-align: right; font-size: 13px; }
+.mbig { font: 700 30px var(--font-num, inherit); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .vs { font-size: 13px; color: var(--muted); font-weight: 400; }
+.mrows { list-style: none; margin: 0 0 8px; padding: 0; } .mrows li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); } .mrows li b { margin-left: auto; font-variant-numeric: tabular-nums; } .mrows i { width: 10px; height: 10px; border-radius: 3px; }
+.dl { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; } .dl.up { color: #137a3a; background: color-mix(in srgb, #1e9e4a 14%, transparent); } .dl.down { color: #b3261e; background: color-mix(in srgb, #d93025 12%, transparent); } .dl.flat { color: var(--muted); background: var(--field); }
+.barswrap svg { width: 100%; height: auto; display: block; } .bars .ax { font-size: 11px; fill: var(--muted); } .bars .ax.sm { font-size: 10px; }
+.bars .bar { transform-box: fill-box; transform-origin: bottom; animation: bUp .6s cubic-bezier(.2,.8,.2,1) both; } @keyframes bUp { from { transform: scaleY(0); } }
+.bars .bhit { cursor: pointer; } .bars .bhit:hover { fill: color-mix(in srgb, var(--fg) 5%, transparent); } .bars .bhit:focus-visible { outline: none; fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+.cmpsel { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; } .cmpsel .f { flex: 1 1 140px; } .vsx { padding-bottom: 12px; color: var(--muted); font-weight: 600; }
+.cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .cmp th, .cmp td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; } .cmp th[scope="row"] { text-align: left; font-weight: 500; } .cmp thead th { color: var(--muted); font-size: 13px; font-weight: 600; }
+.wstrip { display: grid; grid-template-columns: repeat(26, 1fr); gap: 4px; } .wcell { aspect-ratio: 1; border: 0; border-radius: 4px; padding: 0; cursor: pointer; background: color-mix(in srgb, var(--accent) calc(var(--a) * 100%), var(--field)); }
+.wcell.on { outline: 2px solid var(--fg); outline-offset: 1px; } @media (max-width: 600px) { .wstrip { grid-template-columns: repeat(13, 1fr); } }
+.hbars { display: flex; flex-direction: column; gap: 8px; } .hb { display: grid; grid-template-columns: 70px 1fr 34px; gap: 10px; align-items: center; font-size: 14px; } .ht { height: 14px; background: var(--field); border-radius: 999px; overflow: hidden; } .ht i { display: block; height: 100%; border-radius: 999px; animation: hbIn .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; } @keyframes hbIn { from { transform: scaleX(0); } } .hv { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .dseg, .bars .bar, .ht i { animation: none; } }
 /* live pill under the Dynamic Island */
 .island { position: fixed; z-index: 65; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%); background: #000; color: #fff; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.28); cursor: pointer; transition: border-radius .35s cubic-bezier(.2,.9,.25,1.1), width .35s cubic-bezier(.2,.9,.25,1.1); font-family: var(--font-ui); max-width: calc(100vw - 24px); animation: isIn .45s cubic-bezier(.2,.9,.25,1.2); }
 @keyframes isIn { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
@@ -624,6 +682,7 @@ a.primary.btnlink { font-weight: 600; background: var(--accent); color: var(--ac
     <nav class="nav" aria-label="Main">
       <button class="navbtn new" type="button" id="navNew">+ New invoice</button>
       <button class="navbtn" type="button" id="navDash">Dashboard</button>
+      <button class="navbtn" type="button" id="navStats">Analytics</button>
       <button class="navbtn" type="button" id="navAuto">Autopilot</button>
       <button class="navbtn" type="button" id="navNotify">Notifications <span class="nbadge" id="nBadge" hidden></span></button>
       <button class="navbtn" type="button" id="navMsg">Client messages</button>
@@ -827,7 +886,7 @@ function go(r) { if (r.name === 'runsheet' && route.name !== 'runsheet') { rs.y 
 
 // ----- phones: tab bar, top bar and side menu -----
 const TAB_OF = { dash: 'dash', runsheet: 'runsheet', route: 'route', messages: 'messages' };
-const TITLES = { dash: 'Home', runsheet: 'Run sheet', route: 'Route planner', messages: 'Client messages', edit: 'New invoice', inv: 'Invoice', autopilot: 'Autopilot', notify: 'Notifications', import: 'Import old invoices', account: 'Account' };
+const TITLES = { analytics: 'Analytics', dash: 'Home', runsheet: 'Run sheet', route: 'Route planner', messages: 'Client messages', edit: 'New invoice', inv: 'Invoice', autopilot: 'Autopilot', notify: 'Notifications', import: 'Import old invoices', account: 'Account' };
 function updateTabs() {
   document.querySelectorAll('#tabbar .tab').forEach(t => t.setAttribute('aria-current', TAB_OF[route.name] === t.dataset.tab ? 'page' : 'false'));
   $('tNew').setAttribute('aria-current', route.name === 'edit' && !(draft && draft.editing) ? 'page' : 'false');
@@ -866,6 +925,7 @@ $('acctBtn').addEventListener('click', () => go({ name: 'account' }));
 $('navMsg').addEventListener('click', () => go({ name: 'messages' }));
 $('navNotify').addEventListener('click', () => { nstate.checked = false; go({ name: 'notify' }); });
 $('navAuto').addEventListener('click', () => { apBox = null; apDrop = null; go({ name: 'autopilot' }); });
+$('navStats').addEventListener('click', () => go({ name: 'analytics' }));
 $('navRoute').addEventListener('click', () => go({ name: 'route' }));
 const weekOfInv = inv => inv.weekStart || invoiceWeekStart(inv.date);
 function invoiceForWeek(ws, exceptNo) { return sorted().find(i => weekOfInv(i) === ws && Number(i.no) !== Number(exceptNo)); }
@@ -931,6 +991,7 @@ function render() { if (renderGate()) { renderIsland(); return; } setTimeout(ren
   else if (route.name === 'messages') renderMessages();
   else if (route.name === 'notify') renderNotify();
   else if (route.name === 'autopilot') renderAutopilot();
+  else if (route.name === 'analytics') renderAnalytics();
   else if (route.name === 'route') renderRoute();
 }
 
@@ -947,6 +1008,7 @@ function renderSide() {
   $('navMsg').setAttribute('aria-current', route.name === 'messages' ? 'page' : 'false');
   $('navNotify').setAttribute('aria-current', route.name === 'notify' ? 'page' : 'false');
   $('navAuto').setAttribute('aria-current', route.name === 'autopilot' ? 'page' : 'false');
+  $('navStats').setAttribute('aria-current', route.name === 'analytics' ? 'page' : 'false');
   { const nb = $('nBadge'); const n = typeof unreadCount === 'function' ? unreadCount() : 0; nb.hidden = !n; nb.textContent = n > 9 ? '9+' : String(n); }
   $('navRoute').setAttribute('aria-current', route.name === 'route' ? 'page' : 'false');
   const list = $('invList'); const all = sorted();
@@ -993,7 +1055,7 @@ function dashHTML() {
       tile('Average invoice', money(avg), 'Per invoice') +
     '</div>' +
     '<div class="twocol">' +
-      '<section class="card"><h2>Invoiced per month</h2><div class="chartwrap" id="chartwrap">' + chartSVG(s.byMonth) + '</div></section>' +
+      '<section class="card"><h2>Invoiced per month <button class="linkish anlink" type="button" data-go="analytics">See analytics →</button></h2><div class="chartwrap" id="chartwrap">' + chartSVG(s.byMonth) + '</div></section>' +
       '<section class="card"><h2>Latest invoices</h2>' + (recent.length ? '<div class="scrollx"><table class="recent"><thead><tr><th>No.</th><th>Date</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>' +
         recent.map(i => '<tr class="click" data-no="' + esc(i.no) + '" tabindex="0"><td class="num">#' + esc(i.no) + '</td><td>' + esc(fmtDate(i.date)) + '</td><td>' + pill(i.paid) + '</td><td class="r num">' + esc(money(totalsOf(i).all)) + '</td></tr>').join('') +
         '</tbody></table></div>' : '<p class="empty">Invoices you save will show up here.</p>') + '</section>' +
@@ -1029,6 +1091,7 @@ function chartSVG(byMonth) {
 function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
 function wireDash() {
   if ($('dashDraft')) $('dashDraft').addEventListener('click', () => draftWeekInvoice());
+  document.querySelectorAll('[data-go="analytics"]').forEach(b => b.addEventListener('click', () => go({ name: 'analytics' })));
   if (flashDash) { const p = document.createElement('p'); p.className = 'notice'; p.textContent = flashDash; flashDash = null; $('view').insertBefore(p, $('view').children[1]); }
   const il = $('dashImport'); if (il) il.addEventListener('click', () => go({ name: 'import' }));
   document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => go({ name: 'inv', no: +b.dataset.open })));
@@ -1543,12 +1606,14 @@ const DAYNAME = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Sa
 function needsCheck(j) { return [['set-up time', j.setup], ['pick-up', j.pickup], ['guest arrival', j.arrival], ['notes', j.notes], ['contact', j.contact2]].filter(([, v]) => v && CHECK_RE.test(String(v).trim())).map(x => x[0]); }
 function mapsHref(j) { let q = [j.venue, j.address || j.suburb].filter(Boolean).join(', ').replace(/^home,?\s*/i, ''); if (!/\b(vic|victoria)\b/i.test(q)) q += ', VIC'; return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
 // ----- run sheet "Sheet" view: laid out like the team's Google Sheet -----
-const rsView = () => store.get('rsView', 'cards') === 'sheet' ? 'sheet' : 'cards';
+const rsView = () => store.get('rsView', 'sheet') === 'cards' ? 'cards' : 'sheet';
 const jobIndex = new Map(); // jobKey -> job, for the Message buttons
 const SHEET_COLS = [
-  ['Date', 'date'], ['Name', 'client'], ['Contact', 'phone'], ['Venue', 'venue'], ['Suburb / Address', 'addr'], ['Style', 'style'], ['Backdrop', 'backdrop'],
-  ['Event', 'event'], ['Guest arrival', 'arrival'], ['Booth time', 'booth'], ['Earliest set up', 'setup'], ['Pick up', 'pickup'], ['Album, glue & pen', 'album'],
-  ['Props', 'props'], ['Parking', 'parking'], ['Notes', 'notes'], ['Other contact', 'contact2'], ['', 'msg']];
+  ['Date', 'date'], ['Booth time', 'booth'], ['Name', 'client'], ['Booth', 'style'], ['Backdrop', 'backdrop'], ['Venue', 'venue'], ['Suburb / Address', 'addr'],
+  ['Set up from', 'setup'], ['Guests arrive', 'arrival'], ['Pick up', 'pickup'], ['Contact', 'phone'], ['Event', 'event'], ['Attendant', 'staffNote'],
+  ['Album, glue & pen', 'album'], ['Props', 'props'], ['Floor plan', 'floorplan'], ['Parking', 'parking'], ['Guests', 'guests'], ['Notes', 'notes'], ['Other contact', 'contact2'], ['', 'msg']];
+const SHEET_KEEP = ['date', 'booth', 'client', 'style', 'backdrop', 'msg'];
+const NOTE_COL = k => k === 'suburb' || k === 'address' ? 'addr' : k;
 // ----- jobs in Google Calendar (the reminder service keeps it in step with the run sheet) -----
 let calDoc = null, calDocAt = 0;
 const GC_PROJECT = (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId) || '';
@@ -1621,25 +1686,69 @@ function googleCalStatus(c, d, when) {
   return '<p class="syncline"><i class="dot paid"></i>' + esc(d.count || 0) + ' jobs in your <b>Boothkeepr jobs</b> Google calendar · checked ' + esc(when(d.at)) + '</p><div class="actions"><a class="primary btnlink" href="https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(cid) + '" target="_blank" rel="noopener">Open in Google Calendar</a><button class="secondary" type="button" id="calNow">Update now</button><button class="linkish" type="button" id="calOff">Turn off</button></div>';
 }
 
+// ----- notes & links from the run sheet (fetched by the reminder service), and making the booth type impossible to miss -----
+let sheetX = null; // { jobs: { "date|client": { notes:[{k,f,t}], links:[{k,f,t,u}] } }, error, at }
+const noteKeyOf = j => j.date + '|' + String(j.client || '').toLowerCase().replace(/[^a-z]/g, '');
+const extrasOf = j => (sheetX && sheetX.jobs && sheetX.jobs[noteKeyOf(j)]) || null;
+const NOTE_HOT = /important|urgent|must|asap|change|changed|cancel|instead|not\b|don'?t|do not|glam|printsy|early|late|!/i;
+const styleOf = j => /glam/i.test(j.style || '') ? 'GLAM' : /print/i.test(j.style || '') ? 'PRINTSY' : String(j.style || '').trim().toUpperCase();
+let usualCache = { at: 0, v: null };
+function usualStyle() { // the booth type you do most, from the run sheet months loaded on this device
+  if (usualCache.v && Date.now() - usualCache.at < 5000) return usualCache.v;
+  const cnt = {}; let n = 0; const from = addDays(todayISO(), -150);
+  Object.values(sheetCache || {}).forEach(c => (c.jobs || []).forEach(j => { if (j.date < from) return; const s = styleOf(j); if (!s) return; cnt[s] = (cnt[s] || 0) + 1; n++; }));
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || ''; usualCache = { at: Date.now(), v: { style: top, share: n ? cnt[top] / n : 0 } }; return usualCache.v;
+}
+const oddStyle = j => { const u = usualStyle(); const s = styleOf(j); return !!(s && u.style && s !== u.style && u.share >= 0.55); };
+const linkify = t => esc(t).replace(/https?:\/\/[^\s<>"')]+/g, u => '<a href="' + u.replace(/&amp;/g, '&').replace(/"/g, '%22') + '" target="_blank" rel="noopener">' + (/drive\.google|docs\.google/.test(u) ? 'Google Drive link' : 'link') + '</a>');
+const LINK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.8-3.8a3 3 0 1 1 4.2 4.2l-2 2a1 1 0 1 1-1.4-1.4l2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zM13.4 10.6a1 1 0 0 1 0 1.4l-3.8 3.8a3 3 0 1 1-4.2-4.2l2-2a1 1 0 1 1 1.4 1.4l-2 2A1 1 0 0 0 8.2 14.4L12 10.6a1 1 0 0 1 1.4 0z"/></svg>';
+const NOTE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm9 16.2L19.2 14H15a1 1 0 0 0-1 1zM7 7v2h10V7zm0 4v2h7v-2z"/></svg>';
+const WARN_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.8 1.6 20.5h20.8zM11 9h2v6h-2zm0 7.5h2v2h-2z"/></svg>';
+function extrasHTML(j) {
+  const x = extrasOf(j); if (!x || (!x.notes.length && !x.links.length)) return '';
+  const hot = x.notes.some(n => NOTE_HOT.test(n.t));
+  return '<div class="sxbox' + (hot ? ' hot' : '') + '"><div class="sxh">' + NOTE_SVG + 'From the run sheet' + (hot ? ' <span class="sxhot">Read this</span>' : '') + '</div>' +
+    x.notes.map(n => '<p class="sxn"><span>' + esc(n.f) + '</span>' + linkify(n.t) + '</p>').join('') +
+    (x.links.length ? '<div class="sxlinks">' + x.links.map(l => '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + LINK_SVG + '<span>' + esc(l.t || 'Link') + '</span><em>' + esc(l.f) + '</em></a>').join('') + '</div>' : '') + '</div>';
+}
+function styleBanner(j) {
+  const s = styleOf(j); const bd = String(j.backdrop || '').trim(); if (!s && !bd) return '';
+  const cls = s === 'GLAM' ? 'glam' : s === 'PRINTSY' ? 'printsy' : 'other'; const odd = oddStyle(j);
+  return '<div class="stylebar ' + cls + (odd ? ' odd' : '') + '">' + (odd ? WARN_SVG : '') + '<b>' + esc(s || 'Booth not set') + '</b>' + (odd ? '<span class="oddt">not your usual ' + esc(usualStyle().style) + '</span>' : '<span>booth</span>') +
+    '<span class="bdx">' + (bd ? '<i class="sw" style="background:' + swatch(bd) + '"></i>' + esc(prettyBackdrop(bd)) : 'Backdrop not on the run sheet') + '</span></div>';
+}
+
 function sheetCell(j, k, first, d) {
+  const td = sheetCellInner(j, k, first, d); const x = extrasOf(j); if (!x || k === 'date' || k === 'msg') return td;
+  const ns = x.notes.filter(n => NOTE_COL(n.k) === k); const ls = x.links.filter(l => NOTE_COL(l.k) === k); if (!ns.length && !ls.length) return td;
+  // a note shows as the little corner triangle, like in Google Sheets; links get a link button in the cell
+  const add = (ls.length ? ls.map(l => '<a class="cellink" href="' + esc(l.u) + '" target="_blank" rel="noopener" title="' + esc(l.t || 'Link') + '">' + LINK_SVG + '</a>').join('') : '');
+  return td.replace(/^<(td|th)([^>]*?)( class="([^"]*)")?>/, (m0, tag, pre, c0, cls) => '<' + tag + pre + ' class="' + ((cls || '') + (ns.length ? ' hasnote' + (ns.some(n => NOTE_HOT.test(n.t)) ? ' hot' : '') : '')).trim() + '"' + (ns.length ? ' title="' + esc(ns.map(n => n.t).join(' · ')) + '"' : '') + '>').replace(/<\/(td|th)>$/, add + '</$1>');
+}
+function sheetCellInner(j, k, first, d) {
   const v = k === 'addr' ? (j.address || j.suburb || '') : String(j[k] || '').trim(); const warn = v && CHECK_RE.test(v) && k !== 'client' ? ' warn' : '';
+  if (k === 'booth') { const br = boothRange(j.booth); return '<td class="c-time"><b>' + esc(br ? hm(br.start) : v) + '</b>' + (br ? '<span> – ' + esc(hm(br.end).replace(' (next day)', '')) + '</span>' : '') + '</td>'; }
+  if (k === 'floorplan' || k === 'notes' || k === 'props' || k === 'parking') return '<td class="c-wide' + warn + '">' + linkify(v) + '</td>';
   if (k === 'date') return '<th scope="row" class="c-date' + (first ? '' : ' cont') + '">' + (first ? '<b>' + DAYNAME[d.getDay()].slice(0, 3) + '</b> ' + d.getDate() + ' ' + MONTHS[d.getMonth()] : '') + '</th>';
   if (k === 'client') return '<td class="c-client"><b>' + esc(v || 'Client') + '</b>' + (sheetChanges[jobKey(j)] ? '<i class="cdot ' + (sheetChanges[jobKey(j)].type === 'new' ? 'new' : 'chg') + '" title="' + esc(sheetChanges[jobKey(j)].type === 'new' ? 'New booking' : 'Updated: ' + sheetChanges[jobKey(j)].fields.join(', ')) + '"></i>' : '') + '</td>';
   if (k === 'phone') { const c = contactsFor(j)[0]; return '<td>' + (c ? '<a href="tel:' + esc(c.num) + '" class="clink">' + esc(showPhone(c.num)) + '</a>' : esc(v)) + '</td>'; }
   if (k === 'addr') return '<td class="c-wide">' + (v ? '<a class="clink" href="' + esc(mapsHref(j)) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : '') + '</td>';
-  if (k === 'style') return '<td class="c-style">' + (v ? '<span class="stylechip ' + (/glam/i.test(v) ? 'glam' : /print/i.test(v) ? 'printsy' : '') + '">' + esc(v) + '</span>' : '') + '</td>';
+  if (k === 'style') { const s2 = styleOf(j); return '<td class="c-style">' + (s2 ? '<span class="stylechip ' + (s2 === 'GLAM' ? 'glam' : s2 === 'PRINTSY' ? 'printsy' : '') + (oddStyle(j) ? ' odd' : '') + '">' + (oddStyle(j) ? '⚠ ' : '') + esc(s2) + '</span>' : '') + '</td>'; }
   if (k === 'backdrop') return '<td>' + (v ? '<span class="bdsw" style="background:' + swatch(v) + '"></span>' + esc(prettyBackdrop(v)) : '') + '</td>';
   if (k === 'msg') return '<td class="c-msg"><button type="button" class="msgmini" data-msg="' + esc(jobKey(j)) + '" aria-label="Message ' + esc(j.client || 'client') + '">' + MSG_SVG + '</button></td>';
   return '<td class="' + (['notes', 'props', 'parking', 'album', 'venue', 'contact2'].includes(k) ? 'c-wide' : '') + warn + '">' + esc(v) + '</td>';
 }
 function sheetTable(byDay) {
   const days = Object.keys(byDay).sort(); let n = 0; const t = todayISO();
+  // only the columns that have something in them this week/month (the main ones always show)
+  const all = days.flatMap(dd => byDay[dd]); const COLS = SHEET_COLS.filter(([, k]) => SHEET_KEEP.includes(k) || all.some(j => k === 'addr' ? (j.address || j.suburb) : String(j[k] || '').trim()) || all.some(j => { const x = extrasOf(j); return x && x.notes.concat(x.links).some(n2 => NOTE_COL(n2.k) === k); }));
   const rows = days.map((day, di) => { const d = dateOf(day);
     return byDay[day].slice().sort((a, b) => ((boothRange(a.booth) || {}).start || 0) - ((boothRange(b.booth) || {}).start || 0)).map((j, i) => { n++; jobIndex.set(jobKey(j), j);
       const k = jobKey(j); const open = rs.openRow === k;
-      return '<tr class="srow' + (day === t ? ' today' : '') + (i === 0 ? ' dfirst' : '') + (di % 2 ? ' band' : '') + (open ? ' sel' : '') + '" data-row="' + esc(k) + '" data-day="' + day + '" tabindex="0" aria-expanded="' + open + '"><td class="c-n">' + n + '</td>' + SHEET_COLS.map(([, key]) => sheetCell(j, key, i === 0, d)).join('') + '</tr>' +
-        (open ? '<tr class="sdetail"><td class="c-n"></td><td colspan="' + SHEET_COLS.length + '"><div class="sdcard">' + jobCard(j) + '</div></td></tr>' : ''); }).join(''); }).join('');
-  return '<div class="gsheet" id="gsheet" role="region" aria-label="Run sheet table" tabindex="0"><table><thead><tr><th class="c-n"></th>' + SHEET_COLS.map(([h, k]) => '<th scope="col" class="h-' + k + '">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      const st = styleOf(j);
+      return '<tr class="srow' + (day === t ? ' today' : '') + (i === 0 ? ' dfirst' : '') + (di % 2 ? ' band' : '') + (open ? ' sel' : '') + (st === 'GLAM' ? ' st-glam' : st === 'PRINTSY' ? ' st-printsy' : '') + (oddStyle(j) ? ' odd' : '') + '" data-row="' + esc(k) + '" data-day="' + day + '" tabindex="0" aria-expanded="' + open + '"><td class="c-n">' + n + '</td>' + COLS.map(([, key]) => sheetCell(j, key, i === 0, d)).join('') + '</tr>' +
+        (open ? '<tr class="sdetail"><td class="c-n"></td><td colspan="' + COLS.length + '"><div class="sdcard">' + jobCard(j) + '</div></td></tr>' : ''); }).join(''); }).join('');
+  return '<div class="gsheet" id="gsheet" role="region" aria-label="Run sheet table" tabindex="0"><table><thead><tr><th class="c-n"></th>' + COLS.map(([h, k]) => '<th scope="col" class="h-' + k + '">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="hint sheethint">Tap a row to see the whole job with call, map and message buttons. Scroll sideways for more columns.</p>';
 }
 const MSG_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z"/></svg>';
@@ -1660,18 +1769,19 @@ function jobCard(j) {
   const fact = (k, v) => v ? '<div class="fact' + (CHECK_RE.test(String(v)) ? ' factwarn' : '') + '"><span>' + k + '</span><b>' + esc(v) + '</b></div>' : '';
   const more = [['Props', j.props], ['Floor plan', j.floorplan], ['Parking', j.parking], ['Album, glue & pen', j.album], ['Guests', j.guests], ['Notes', j.notes]].filter(x => x[1]);
   const addr = [j.venue, j.address || j.suburb].filter(Boolean).join(' · ');
-  return '<article class="job' + (att ? ' hasatt' : '') + (chk.length ? ' haschk' : '') + '">' +
+  const st = styleOf(j); const xx = extrasOf(j);
+  return '<article class="job' + (att ? ' hasatt' : '') + (chk.length ? ' haschk' : '') + (st === 'GLAM' ? ' st-glam' : st === 'PRINTSY' ? ' st-printsy' : '') + (oddStyle(j) ? ' odd' : '') + (xx ? ' hasnote' : '') + '">' +
     '<div class="jtime"><b>' + esc(time) + '</b>' + (until ? '<span>to ' + esc(until) + '</span>' : '') + '</div>' +
     '<div class="jmain">' +
-      '<div class="jtop"><h4>' + esc((j.client || 'Client').replace(/\s+/g, ' ').trim()) + '</h4>' + changeBadge(j) + '</div>' +
+      '<div class="jtop"><h4>' + esc((j.client || 'Client').replace(/\s+/g, ' ').trim()) + '</h4>' + changeBadge(j) + (xx && xx.notes.length ? '<span class="tag notetag">' + NOTE_SVG + xx.notes.length + ' note' + (xx.notes.length === 1 ? '' : 's') + '</span>' : '') + '</div>' +
       '<div class="jtags">' + (j.event ? '<span class="tag">' + esc(j.event) + '</span>' : '') + (att ? '<span class="tag att">Attendant ' + fmtNum(att) + ' hrs</span>' : j.staffNote ? '<span class="tag">' + esc(j.staffNote) + '</span>' : '') +
         (chk.length ? '<span class="tag chk">Check: ' + esc(chk.join(', ')) + '</span>' : '') + '</div>' +
-      kitHTML(j) +
+      styleBanner(j) +
       (addr ? '<a class="jaddr" href="' + esc(mapsHref(j)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>' + esc(addr) + '</span></a>' : '') +
       (hoursFor(j) && !hoursFor(j).home ? '<p class="jhours">' + esc(hoursText(hoursFor(j), j.date)) + '</p>' : '') +
-      '<div class="facts">' + fact('Set up from', j.setup) + fact('Guests arrive', j.arrival) + fact('Pick up', j.pickup) + '</div>' +
+      '<div class="facts">' + fact('Set up from', j.setup) + fact('Guests arrive', j.arrival) + fact('Pick up', j.pickup) + '</div>' + extrasHTML(j) +
       '<div class="jcalls">' + msgBtn + (cs.length ? cs.map(c => '<a class="callbtn" href="tel:' + esc(c.num) + '"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Call ' + esc(c.who) + '</span><small>' + esc(showPhone(c.num)) + '</small></a>').join('') : '') + '</div>' + (!cs.length && j.phone ? '<p class="jhours">Phone: ' + esc(j.phone) + '</p>' : '') +
-      (more.length ? '<details class="jmore"><summary>More details (' + more.map(x => x[0].split(',')[0].toLowerCase()).slice(0, 3).join(', ') + (more.length > 3 ? '…' : '') + ')</summary><dl>' + more.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl></details>' : '') +
+      (more.length ? '<details class="jmore"><summary>More details (' + more.map(x => x[0].split(',')[0].toLowerCase()).slice(0, 3).join(', ') + (more.length > 3 ? '…' : '') + ')</summary><dl>' + more.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + linkify(v) + '</dd></div>').join('') + '</dl></details>' : '') +
     '</div></article>';
 }
 function dayBlock(day, list) {
@@ -2185,6 +2295,7 @@ const cloud = {
     this.unsub.push(F.onSnapshot(window.SKFB.doc(this.fs, 'users', u.uid), s => { const m = s.data() || {}; this.member = Object.assign({}, m, { name: S(m.name, 40), photo: safePhoto(m.photo), phone: S(m.phone, 20) }); renderSide(); if (route.name === 'account' && !$('pfName')) render(); }));
     setTimeout(watchNotifs, 0);
     const fresh = s => !s.metadata.fromCache || !navigator.onLine; let profSeen = false;
+    this.unsub.push(F.onSnapshot(this.ref('private', 'sheetx'), x => { sheetX = x.exists() ? x.data() : null; if (route.name === 'runsheet') renderRunSheet(); }, () => {}));
     this.unsub.push(F.onSnapshot(this.ref('private', 'profile'), { includeMetadataChanges: true }, s => { const d = s.data(); if (d) { const n = S(d.name, 80), t = S(d.tfn, 20); const changed = n !== profile.name || t !== profile.tfn || !s.metadata.fromCache && !profSeen; profile.name = n; profile.tfn = t; if (changed && route.name !== 'edit') render(); } if (!s.metadata.fromCache) profSeen = true; if (fresh(s)) splash.ok('profile'); }, () => splash.ok('profile')));
     let sheetStarted = false;
     this.unsub.push(F.onSnapshot(this.ref('private', 'settings'), { includeMetadataChanges: true }, s => { const d = s.data(); if (d) { settings = cleanSettings(d); if (d.sheetLink != null) sheetCfg.link = settings.sheetLink; }
@@ -3301,6 +3412,143 @@ async function apMakeKeys() {
 }
 const copyBtn = (id, label) => '<button class="secondary sm" type="button" data-copy="' + id + '">' + (label || 'Copy') + '</button>';
 function apField(id, label, value, note) { return '<div class="apfield"><span>' + esc(label) + (note ? ' <em>' + esc(note) + '</em>' : '') + '</span><div class="linkrow"><input id="' + id + '" type="text" readonly value="' + esc(value) + '">' + copyBtn(id) + '</div></div>'; }
+/* ---------- Analytics: where the money comes from, month by month ---------- */
+const ACATS = [
+  { k: 'events', label: 'Photo booth events', color: '#c2187f', wage: true },
+  { k: 'att', label: 'Attendant hours', color: '#7c4dff', wage: true },
+  { k: 'other', label: 'Other work', color: '#8a8191', wage: true },
+  { k: 'fuel', label: 'Fuel', color: '#0f8a8f', wage: false },
+  { k: 'supplies', label: 'Albums & supplies', color: '#e08a00', wage: false },
+  { k: 'travel', label: 'Uber & travel', color: '#2f6fde', wage: false }];
+function rowCat(r) {
+  const d = String(r.desc || '');
+  if (isFuel(r)) return 'fuel'; if (/attend/i.test(d)) return 'att'; if (/photo|booth|event/i.test(d)) return 'events';
+  if (/album|glue|pen\b|pens\b|guest ?book|print|prop/i.test(d)) return 'supplies'; if (/uber|taxi|toll|parking|train|travel|myki/i.test(d)) return 'travel'; return 'other';
+}
+const workMonth = inv => String(inv.weekStart || inv.date || '').slice(0, 7);
+function invBreakdown(inv) {
+  const o = { events: 0, att: 0, other: 0, fuel: 0, supplies: 0, travel: 0, nEvents: 0, hours: 0, litres: 0 };
+  (inv.rows || []).forEach(r => { const c = rowCat(r); const a = amountOf(r); o[c] += a;
+    if (c === 'events') o.nEvents += num(r.qty) || 0; if (c === 'att') o.hours += num(r.qty) || 0; if (c === 'fuel' && /^l/i.test(String(r.unit || ''))) o.litres += num(r.qty) || 0; });
+  const rowsSum = ACATS.reduce((a, c) => a + o[c.k], 0); const all = totalsOf(inv).all; if (Math.abs(all - rowsSum) > 0.009) o.other += all - rowsSum;
+  return o;
+}
+const anl = { period: '12m', sel: null, a: null, b: null, cat: null };
+const monthKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+const monthName = k => { const [y, m] = k.split('-').map(Number); return MONTH_FULL[m - 1] + ' ' + y; };
+const monthShort = k => { const [y, m] = k.split('-').map(Number); return MONTHS[m - 1]; };
+function anlRange() {
+  const now = new Date(); const cur = monthKey(now);
+  if (anl.period === 'fy') { const y = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1; const keys = []; for (let m = 0; m < 12; m++) keys.push(monthKey(new Date(y, 6 + m, 1))); return { keys: keys.filter(k => k <= cur), label: 'this financial year (from 1 July ' + y + ')' }; }
+  if (anl.period === 'all') { const first = invoices.map(workMonth).filter(Boolean).sort()[0] || cur; const keys = []; const [fy, fm] = first.split('-').map(Number); for (let d = new Date(fy, fm - 1, 1); monthKey(d) <= cur; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) keys.push(monthKey(d)); return { keys, label: 'all time' }; }
+  const keys = []; for (let k = 11; k >= 0; k--) keys.push(monthKey(new Date(now.getFullYear(), now.getMonth() - k, 1))); return { keys, label: 'the last 12 months' };
+}
+function anlData() {
+  const { keys, label } = anlRange(); const months = {}; keys.forEach(k => { months[k] = { k, total: 0, n: 0, events: 0, att: 0, other: 0, fuel: 0, supplies: 0, travel: 0, nEvents: 0, hours: 0, litres: 0 }; });
+  const weeks = {};
+  invoices.forEach(inv => { const mk = workMonth(inv); const b = invBreakdown(inv); const t = totalsOf(inv).all;
+    if (inv.weekStart) weeks[inv.weekStart] = (weeks[inv.weekStart] || 0) + t;
+    const m = months[mk]; if (!m) return; m.total += t; m.n++; ['events', 'att', 'other', 'fuel', 'supplies', 'travel', 'nEvents', 'hours', 'litres'].forEach(x => { m[x] += b[x]; }); });
+  const list = keys.map(k => months[k]); const sum = {}; ['total', 'events', 'att', 'other', 'fuel', 'supplies', 'travel', 'nEvents', 'hours', 'litres', 'n'].forEach(x => { sum[x] = list.reduce((a, m) => a + m[x], 0); });
+  sum.wage = sum.events + sum.att + sum.other; sum.back = sum.fuel + sum.supplies + sum.travel;
+  return { list, sum, label, weeks };
+}
+const pct = (a, b) => b ? Math.round((a - b) / Math.abs(b) * 100) : null;
+function delta(a, b, money_) { const p = pct(a, b); if (p == null) return '<span class="dl flat">new</span>'; if (p === 0) return '<span class="dl flat">same</span>'; return '<span class="dl ' + (p > 0 ? 'up' : 'down') + '">' + (p > 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%</span>'; }
+// the ring: share of each kind of money
+function donutSVG(sum, focus) {
+  const parts = ACATS.map(c => ({ c, v: Math.max(0, sum[c.k]) })).filter(p => p.v > 0.005); const tot = parts.reduce((a, p) => a + p.v, 0);
+  const R = 92, r = 62, C = 2 * Math.PI * ((R + r) / 2), w = R - r; let off = 0;
+  const segs = parts.map((p, i) => { const len = tot ? C * p.v / tot : 0; const gap = parts.length > 1 ? Math.min(2.5, len * 0.2) : 0;
+    const s = '<circle class="dseg' + (focus && focus !== p.c.k ? ' dim' : '') + (focus === p.c.k ? ' on' : '') + '" data-cat="' + p.c.k + '" cx="110" cy="110" r="' + ((R + r) / 2) + '" fill="none" stroke="' + p.c.color + '" stroke-width="' + w + '" stroke-dasharray="' + Math.max(0, len - gap) + ' ' + (C - Math.max(0, len - gap)) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 110 110)" style="--len:' + len + ';animation-delay:' + (i * 70) + 'ms" tabindex="0" role="button" aria-label="' + esc(p.c.label + ' ' + money(p.v)) + '"/>'; off += len; return s; }).join('');
+  const f = focus && parts.find(p => p.c.k === focus);
+  const centre = f ? '<text x="110" y="100" text-anchor="middle" class="dc1">' + esc(f.c.label) + '</text><text x="110" y="124" text-anchor="middle" class="dc2">' + esc(money(f.v)) + '</text><text x="110" y="143" text-anchor="middle" class="dc3">' + Math.round(f.v / tot * 100) + '% of the total</text>'
+    : '<text x="110" y="102" text-anchor="middle" class="dc1">Total</text><text x="110" y="126" text-anchor="middle" class="dc2">' + esc(money(tot)) + '</text><text x="110" y="145" text-anchor="middle" class="dc3">tap a colour</text>';
+  return '<svg viewBox="0 0 220 220" class="donut" role="group" aria-label="Where the money came from">' + (tot ? segs : '<circle cx="110" cy="110" r="' + ((R + r) / 2) + '" fill="none" stroke="var(--line)" stroke-width="' + w + '"/>') + centre + '</svg>';
+}
+// stacked bars, one per month
+function barsSVG(list, selK) {
+  const W = 680, H = 260, pl = 54, pr = 8, pt = 14, pb = 34; const max = Math.max(...list.map(m => m.total), 0);
+  const step = niceStep(max / 4 || 250); const top = Math.max(step * 4, step * Math.ceil(max / step)); const y = v => pt + (H - pt - pb) * (1 - v / top);
+  const bw = (W - pl - pr) / list.length; const barW = Math.min(34, bw * 0.62); let g = '';
+  for (let t = 0; t <= top + 1e-9; t += step) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--grid)"/><text x="' + (pl - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="ax">$' + Math.round(t).toLocaleString('en-AU') + '</text>';
+  list.forEach((m, i) => { const cx = pl + bw * i + bw / 2, x = cx - barW / 2; let base = 0; let segs = '';
+    ACATS.forEach(c => { const v = Math.max(0, m[c.k]); if (v <= 0) return; const y1 = y(base + v), y0 = y(base); segs += '<rect x="' + x + '" y="' + y1 + '" width="' + barW + '" height="' + Math.max(0, y0 - y1) + '" fill="' + c.color + '"' + (anl.cat && anl.cat !== c.k ? ' opacity=".18"' : '') + '/>'; base += v; });
+    g += '<g class="bar' + (m.k === selK ? ' sel' : '') + '" style="animation-delay:' + (i * 35) + 'ms">' + segs + '</g>';
+    if (m.k === selK && m.total > 0) g += '<rect x="' + (x - 3) + '" y="' + (y(m.total) - 3) + '" width="' + (barW + 6) + '" height="' + (H - pb - y(m.total) + 3) + '" rx="5" fill="none" stroke="var(--fg)" stroke-width="1.5"/>';
+    if (list.length <= 14 || i % 2 === (list.length - 1) % 2) g += '<text x="' + cx + '" y="' + (H - pb + 16) + '" text-anchor="middle" class="ax">' + monthShort(m.k) + '</text>';
+    if (i === 0 || monthShort(m.k) === 'Jan') g += '<text x="' + cx + '" y="' + (H - pb + 29) + '" text-anchor="middle" class="ax sm">' + m.k.slice(0, 4) + '</text>';
+    g += '<rect class="bhit" data-k="' + m.k + '" x="' + (pl + bw * i) + '" y="' + pt + '" width="' + bw + '" height="' + (H - pt - pb) + '" fill="transparent" tabindex="0" role="button" aria-label="' + esc(monthName(m.k) + ': ' + money(m.total)) + '"/>'; });
+  g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + (H - pb) + '" y2="' + (H - pb) + '" stroke="var(--line)"/>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="bars" role="group" aria-label="Money per month, by kind">' + g + '</svg>';
+}
+// a strip of weeks, darker = more money
+function weekStrip(weeks) {
+  const mon = mondayOf(todayISO()); const ks = []; for (let i = 25; i >= 0; i--) ks.push(addDays(mon, -7 * i - 7));
+  const max = Math.max(...ks.map(k => weeks[k] || 0), 1);
+  return '<div class="wstrip">' + ks.map(k => { const v = weeks[k] || 0; const a = v ? 0.18 + 0.82 * v / max : 0;
+    return '<button type="button" class="wcell" data-w="' + k + '" style="--a:' + a.toFixed(2) + '" aria-label="' + esc(weekLabel(k) + ': ' + (v ? money(v) : 'no invoice')) + '"></button>'; }).join('') + '</div><p class="hint wtip" id="wTip">Each square is one week (oldest on the left). Tap one.</p>';
+}
+// from the run sheet: GLAM vs PRINTSY, and busiest days
+function sheetStats() {
+  const jobs = []; Object.values(sheetCache || {}).forEach(c => (c.jobs || []).forEach(j => jobs.push(j)));
+  const seen = new Set(); const uniq = jobs.filter(j => { const k = jobKey(j); if (seen.has(k)) return false; seen.add(k); return true; }).filter(j => j.date <= todayISO());
+  const style = { GLAM: 0, PRINTSY: 0, Other: 0 }; const dow = [0, 0, 0, 0, 0, 0, 0];
+  uniq.forEach(j => { style[/glam/i.test(j.style || '') ? 'GLAM' : /print/i.test(j.style || '') ? 'PRINTSY' : 'Other']++; dow[dateOf(j.date).getDay()]++; });
+  return { n: uniq.length, style, dow };
+}
+function hbars(rows, color) { const max = Math.max(...rows.map(r => r[1]), 1);
+  return '<div class="hbars">' + rows.map(([l, v, c]) => '<div class="hb"><span class="hl">' + esc(l) + '</span><span class="ht"><i style="width:' + (v / max * 100) + '%;background:' + (c || color) + '"></i></span><span class="hv">' + v + '</span></div>').join('') + '</div>'; }
+function renderAnalytics() {
+  const v = $('view');
+  if (!loaded) { v.innerHTML = '<div class="pagehead"><div><h1>Analytics</h1><p>Loading your invoices…</p></div></div>'; return; }
+  const D = anlData(); const s = D.sum; const list = D.list;
+  const nonEmpty = list.filter(m => m.n); const best = nonEmpty.slice().sort((a, b) => b.total - a.total)[0];
+  const cur = monthKey(new Date()); const keysWithData = list.filter(m => m.n).map(m => m.k);
+  if (!anl.sel || !list.some(m => m.k === anl.sel)) anl.sel = keysWithData[keysWithData.length - 1] || list[list.length - 1].k;
+  const allKeys = list.map(m => m.k);
+  if (!anl.a || !allKeys.includes(anl.a)) anl.a = keysWithData[keysWithData.length - 1] || cur;
+  if (!anl.b || !allKeys.includes(anl.b)) anl.b = keysWithData[keysWithData.length - 2] || allKeys[Math.max(0, allKeys.indexOf(anl.a) - 1)];
+  const sel = list.find(m => m.k === anl.sel); const prevSel = list[list.indexOf(sel) - 1];
+  const A = list.find(m => m.k === anl.a) || {}, B = list.find(m => m.k === anl.b) || {};
+  const wageOf = m => (m.events || 0) + (m.att || 0) + (m.other || 0);
+  const cmpRow = (l, fa, fb, fmt) => '<tr><th scope="row">' + l + '</th><td>' + fmt(fa) + '</td><td>' + fmt(fb) + '</td><td>' + delta(fa, fb) + '</td></tr>';
+  const ss = sheetStats();
+  const opts = sel2 => allKeys.slice().reverse().map(k => '<option value="' + k + '"' + (k === sel2 ? ' selected' : '') + '>' + monthName(k) + '</option>').join('');
+  v.innerHTML = '<div class="pagehead"><div><h1>Analytics</h1><p>Your pay, broken down from your invoices for ' + esc(D.label) + '. Money is counted in the month the work was done.</p></div>' +
+    '<div class="seg" role="group" aria-label="Period">' + [['12m', '12 months'], ['fy', 'This FY'], ['all', 'All time']].map(([k, l]) => '<button type="button" class="segbtn" data-period="' + k + '" aria-pressed="' + (anl.period === k) + '">' + l + '</button>').join('') + '</div></div>' +
+    (!s.n ? '<section class="card"><p class="empty">No invoices in this period yet.</p></section>' :
+    '<div class="tiles">' + tile('Your pay', money(s.wage), 'Events, attendant and other work', 'hero') + tile('Paid back to you', money(s.back), 'Fuel, albums, Uber and so on') +
+      tile('Per event', money(s.nEvents ? (s.events + s.att) / s.nEvents : 0), fmtNum(s.nEvents) + ' events, incl. attendant pay') + tile('Best month', best ? money(best.total) : '–', best ? monthName(best.k) : '') + '</div>' +
+    '<div class="twocol anl2">' +
+      '<section class="card"><h2>Where it came from</h2><div class="donutwrap" id="donutWrap">' + donutSVG(s, anl.cat) + '</div>' +
+        '<ul class="legend">' + ACATS.filter(c => s[c.k] > 0.005).map(c => '<li><button type="button" data-cat="' + c.k + '" aria-pressed="' + (anl.cat === c.k) + '"><i style="background:' + c.color + '"></i><span>' + esc(c.label) + '</span><b>' + esc(money(s[c.k])) + '</b><em>' + Math.round(s[c.k] / (s.total || 1) * 100) + '%</em></button></li>').join('') + '</ul>' +
+        '<p class="hint">Pay is ' + Math.round(s.wage / (s.total || 1) * 100) + '% of everything you invoiced; the rest paid you back for costs.</p></section>' +
+      '<section class="card"><h2>' + esc(monthName(sel.k)) + '</h2><div class="mdet">' +
+        '<div class="mbig">' + esc(money(sel.total)) + ' ' + (prevSel ? delta(sel.total, prevSel.total) + '<span class="vs">vs ' + monthShort(prevSel.k) + '</span>' : '') + '</div>' +
+        '<ul class="mrows">' + ACATS.filter(c => sel[c.k] > 0.005).map(c => '<li><i style="background:' + c.color + '"></i>' + esc(c.label) + '<b>' + esc(money(sel[c.k])) + '</b></li>').join('') + '</ul>' +
+        '<p class="hint">' + sel.n + ' invoice' + (sel.n === 1 ? '' : 's') + ' · ' + fmtNum(sel.nEvents) + ' events' + (sel.hours ? ' · ' + fmtNum(sel.hours) + ' attendant hrs' : '') + (sel.litres ? ' · ' + fmtNum(sel.litres) + ' L fuel' : '') + '</p></div></section>' +
+    '</div>' +
+    '<section class="card"><h2>Month by month</h2><p class="hint" style="margin-top:0">Tap a month to see it above. Tap a colour in the ring to show just that kind.</p><div class="barswrap" id="barsWrap">' + barsSVG(list, anl.sel) + '</div></section>' +
+    '<section class="card"><h2>Compare two months</h2><div class="cmpsel"><label class="f">Month<select id="anA" class="sel">' + opts(anl.a) + '</select></label><span class="vsx">vs</span><label class="f">Month<select id="anB" class="sel">' + opts(anl.b) + '</select></label></div>' +
+      '<div class="scrollx"><table class="cmp"><thead><tr><th></th><th>' + esc(monthShort(anl.a) + ' ' + anl.a.slice(2, 4)) + '</th><th>' + esc(monthShort(anl.b) + ' ' + anl.b.slice(2, 4)) + '</th><th>Change</th></tr></thead><tbody>' +
+        cmpRow('Total invoiced', A.total || 0, B.total || 0, money) + cmpRow('Your pay', wageOf(A), wageOf(B), money) + cmpRow('Events', A.nEvents || 0, B.nEvents || 0, fmtNum) +
+        cmpRow('Pay per event', A.nEvents ? (A.events + A.att) / A.nEvents : 0, B.nEvents ? (B.events + B.att) / B.nEvents : 0, money) + cmpRow('Attendant hours', A.hours || 0, B.hours || 0, x => fmtNum(x) + ' h') +
+        cmpRow('Fuel', A.fuel || 0, B.fuel || 0, money) + cmpRow('Albums & supplies', A.supplies || 0, B.supplies || 0, money) + '</tbody></table></div></section>' +
+    '<section class="card"><h2>Your weeks</h2>' + weekStrip(D.weeks) + '</section>' +
+    (ss.n ? '<div class="twocol"><section class="card"><h2>Booth types on the run sheet</h2>' + hbars([['GLAM', ss.style.GLAM, '#c2187f'], ['PRINTSY', ss.style.PRINTSY, '#2f6fde']].concat(ss.style.Other ? [['Other', ss.style.Other, '#8a8191']] : []), '#c2187f') + '<p class="hint">' + ss.n + ' jobs in the months loaded from the run sheet.</p></section>' +
+      '<section class="card"><h2>Busiest days</h2>' + hbars([1, 2, 3, 4, 5, 6, 0].map(d => [DAYNAME[d].slice(0, 3), ss.dow[d]]), 'var(--accent)') + '</section></div>' : ''));
+  // interactions
+  v.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { anl.period = b.dataset.period; anl.sel = null; renderAnalytics(); }));
+  const pickCat = k => { anl.cat = anl.cat === k ? null : k; $('donutWrap').innerHTML = donutSVG(s, anl.cat); v.querySelectorAll('.legend [data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === anl.cat))); $('barsWrap').innerHTML = barsSVG(list, anl.sel); wireBars(); wireDonut(); };
+  const wireDonut = () => v.querySelectorAll('#donutWrap .dseg').forEach(c => { c.addEventListener('click', () => pickCat(c.dataset.cat)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCat(c.dataset.cat); } }); });
+  const wireBars = () => v.querySelectorAll('#barsWrap .bhit').forEach(h => { const go_ = () => { anl.sel = h.dataset.k; const y = window.scrollY; renderAnalytics(); window.scrollTo(0, y); }; h.addEventListener('click', go_); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go_(); } }); });
+  wireDonut(); wireBars();
+  v.querySelectorAll('.legend [data-cat]').forEach(b => b.addEventListener('click', () => pickCat(b.dataset.cat)));
+  if ($('anA')) { $('anA').addEventListener('change', () => { anl.a = $('anA').value; renderAnalytics(); }); $('anB').addEventListener('change', () => { anl.b = $('anB').value; renderAnalytics(); }); }
+  v.querySelectorAll('.wcell').forEach(c => c.addEventListener('click', () => { v.querySelectorAll('.wcell.on').forEach(x => x.classList.remove('on')); c.classList.add('on'); $('wTip').textContent = c.getAttribute('aria-label'); }));
+}
+
 async function renderAutopilot() {
   const v = $('view'); const signed = mode === 'cloud' && cloud.user;
   if (!signed) { v.innerHTML = '<div class="pagehead"><div><h1>Invoice autopilot</h1><p>Sign in first.</p></div></div>'; return; }

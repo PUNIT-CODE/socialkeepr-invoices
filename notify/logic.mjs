@@ -50,6 +50,8 @@ export function jobsFromGrid(grid) {
     const r2 = grid[i + 1] && !parseDateText(at(grid[i + 1], 0)) ? grid[i + 1] : null;
     jobs.push({ date, staffNote: d > 0 ? at(r, -1) : '', client: at(r, 1).replace(/\s+/g, ' '), phone: at(r, 2), suburb: at(r, 3), style: at(r, 4), event: at(r, 5), arrival: at(r, 6), booth: at(r, 7), setup: at(r, 8), pickup: at(r, 9), contact2: at(r, 10),
       venue: at(r2, 2).replace(/\s+/g, ' '), address: at(r2, 3).replace(/\s+/g, ' '), backdrop: at(r2, 4), props: at(r2, 5), floorplan: at(r2, 6), parking: at(r2, 7), guests: at(r2, 8), album: at(r2, 9), notes: at(r2, 10) });
+    // where the job sits in the sheet (hidden, so it never counts as a change)
+    Object.defineProperty(jobs[jobs.length - 1], '_at', { value: { r: i, r2: r2 ? i + 1 : null, d }, enumerable: false });
     if (r2) i++;
   }
   return jobs;
@@ -102,8 +104,11 @@ export function due(input) {
   // 1) tomorrow's jobs, at the chosen time
   if (prefs.tomorrow.on && !quiet && inWindow(now.mins, prefs.tomorrow.at)) {
     const t = jobs.filter(j => j.date === tomorrow).sort(byStart);
-    if (t.length) send('tomorrow-' + tomorrow, 'tomorrow', (t.length === 1 ? '1 job' : t.length + ' jobs') + ' tomorrow (' + dayLabel(tomorrow) + ')',
-      t.map(j => when(j) + ' ' + first(j.client) + ' – ' + place(j) + (j.style ? ' (' + S(j.style, 12).toUpperCase() + ')' : '')).join(' · '), 'runsheet');
+    // the booth type you usually do; anything else is called out so it is not missed
+    const cnt = {}; jobs.forEach(j => { const k = S(j.style, 12).toUpperCase(); if (k) cnt[k] = (cnt[k] || 0) + 1; }); const usual = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '';
+    const odd = j => j.style && usual && S(j.style, 12).toUpperCase() !== usual;
+    if (t.length) send('tomorrow-' + tomorrow, 'tomorrow', (t.length === 1 ? '1 job' : t.length + ' jobs') + ' tomorrow (' + dayLabel(tomorrow) + ')' + (t.some(odd) ? ' · ' + S(t.find(odd).style, 12).toUpperCase() + ' setup!' : ''),
+      t.map(j => when(j) + ' ' + first(j.client) + ' – ' + place(j) + (j.style ? ' (' + (odd(j) ? '⚠ ' + S(j.style, 12).toUpperCase() + ', not your usual ' + usual : S(j.style, 12).toUpperCase()) + ')' : '')).join(' · '), 'runsheet');
   }
   // 2) things to confirm in the next two days, with the evening digest
   if (prefs.confirm.on && !quiet && inWindow(now.mins, prefs.tomorrow.at)) {
