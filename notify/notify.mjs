@@ -59,7 +59,7 @@ for (const u of users.docs) {
       const h = crypto.createHash('sha1').update(JSON.stringify(ex)).digest('hex').slice(0, 16);
       const xr = ref.collection('private').doc('sheetx'); const cur = await xr.get();
       if (!cur.exists || cur.data().h !== h) await xr.set({ h, at: Date.now(), error: ex.error || '', jobs: ex.jobs || {} });
-      if (ex.error) console.log('sheet notes:', ex.error);
+      if (ex.error) console.log('sheet notes:', ex.error); else { const v = Object.values(ex.jobs || {}); console.log('sheet notes: ' + v.length + ' job(s) with ' + v.reduce((n, x) => n + x.notes.length, 0) + ' note(s) and ' + v.reduce((n, x) => n + x.links.length, 0) + ' link(s)'); }
     } catch (e) { console.log('sheet notes: could not save'); }
     const plans = {};
     for (const d of [now.iso, addDays(now.iso, -1)]) { const p = await ref.collection('private').doc('plan-' + d).get(); if (p.exists) { try { plans[d] = JSON.parse(p.data().json || 'null'); } catch (e) {} } }
