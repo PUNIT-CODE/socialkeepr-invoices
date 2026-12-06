@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4sLjt97Q0umdo0poO8M1YGnBnhSIsLvDYzRQKeynwj4=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WJn6R1BbQ2LP/I3kHVjLOPlGij87GbG5zmUCDxaaaeI=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -663,6 +663,36 @@ a.primary.btnlink { font-weight: 600; background: var(--accent); color: var(--ac
   .sp-flash { display: none; } .sp-strip i:nth-child(-n+2) { background: #ff3ea5; }
   .splash.out { transform: none; filter: none; }
 }
+
+/* ---- alignment pass ---- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
+.items input { min-height: 40px; }
+input[type=date], input[type=time] { line-height: 1.3; }
+.fields { align-items: end; } .fields > .nrow { grid-column: 1 / -1; align-self: start; }
+.inlrow { align-items: flex-end; } .inlrow .f.inl { flex: 1 1 150px; } .inlrow > button { flex: none; min-height: 44px; }
+.fields + .actions, .inlrow + .actions, .hint + .actions, .card > p + .actions, .notice + .actions, .tablebox + .actions { margin-top: 14px; }
+.actions > button, .actions > a, .actions > label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
+.actions > .linkish, .linkish.anlink { min-height: 40px; padding: 8px 2px; justify-content: flex-start; }
+.actions.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.actions.tiles > * { width: 100%; }
+.iconpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; } .iconopt { min-width: 0; text-align: center; }
+.viewseg { display: inline-flex; gap: 0; background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.viewseg .segbtn { border: 0; background: none; border-radius: 8px; padding: 7px 16px; min-height: 34px; } .viewseg .segbtn[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 3px rgba(0,0,0,.12); color: var(--accent); }
+@media (max-width: 600px) {
+  .weekchips { position: relative; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .weekchips::-webkit-scrollbar { display: none; } .weekchips .wchip { flex: none; scroll-snap-align: center; white-space: nowrap; }
+  details.card > summary em { margin-left: 22px; flex-basis: 100%; }
+  .cmp th, .cmp td { padding: 8px 4px; font-size: 13px; } .cmp th[scope="row"] { white-space: normal; min-width: 92px; }
+  .items thead { display: none; } .items, .items tbody { display: block; width: 100%; min-width: 0; }
+  .tablebox { overflow: visible; margin: 0; }
+  .items tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .items td { display: block; padding: 0; }
+  .items td:first-child { grid-column: 1 / -1; }
+  .items td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); margin: 0 0 3px 2px; }
+  .items td.amt { grid-column: 1 / 3; align-self: center; text-align: left; font-size: 15px; font-weight: 600; }
+  .items td.rowbtns { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+  .items .iconbtn { width: 40px; height: 40px; border-color: var(--line); }
+}
 </style>
 
 <div class="splash" id="splash" role="status" aria-live="polite" aria-label="Boothkeepr is loading">
@@ -1282,8 +1312,8 @@ function renderRows() {
   const tb = $('rows'); tb.innerHTML = '';
   draft.rows.forEach((r, i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td><input id="d' + i + '" type="text" aria-label="Description"></td><td><input id="q' + i + '" class="num" type="text" inputmode="decimal" aria-label="Quantity"></td>' +
-      '<td><input id="u' + i + '" type="text" aria-label="Unit"></td><td><input id="r' + i + '" class="num" type="text" inputmode="decimal" aria-label="Rate"></td>' +
+    tr.innerHTML = '<td><input id="d' + i + '" type="text" aria-label="Description" placeholder="Description"></td><td data-l="Quantity"><input id="q' + i + '" class="num" type="text" inputmode="decimal" aria-label="Quantity"></td>' +
+      '<td data-l="Unit"><input id="u' + i + '" type="text" aria-label="Unit"></td><td data-l="Rate ($)"><input id="r' + i + '" class="num" type="text" inputmode="decimal" aria-label="Rate"></td>' +
       '<td class="amt" id="a' + i + '"></td><td class="rowbtns">' + (r.receiptId ? '<button class="linkish" type="button" data-view="' + esc(r.receiptId) + '">Receipt</button>' : '') + '<button class="iconbtn" type="button" aria-label="Remove row" title="Remove row">×</button></td>';
     tb.appendChild(tr);
     [['d','desc'],['q','qty'],['u','unit'],['r','rate']].forEach(([p, k]) => { const el = $(p + i); el.value = r[k] ?? ''; el.addEventListener('input', () => { r[k] = el.value; if (k !== 'desc' && k !== 'unit') { delete draft.totalOverride; delete r.fixedAmount; } edited(); }); });
@@ -1336,11 +1366,11 @@ function renderInvoice(no) {
     '<div class="pagehead"><div><h1>Invoice ' + esc(inv.no) + ' ' + pill(inv.paid) + '</h1><p>' + esc(fmtDate(inv.date)) + ' · billed to ' + esc(inv.billedTo) + '</p></div></div>' +
     (inv.note ? '<p class="notice">' + esc(inv.note) + '</p>' : '') + (sheetMismatch(inv) ? mismatchHTML(inv, sheetMismatch(inv)) : '') +
     '<div class="viewgrid"><div><div class="prevlabel"><span>Invoice</span><span class="fname">' + esc(fileNameOf(inv)) + '</span></div><div class="paperbox"><div class="paper">' + paperSVG(inv) + '</div></div></div>' +
-    '<div class="stack"><section class="card"><h2>Actions</h2><div class="actions">' +
+    '<div class="stack"><section class="card"><h2>Actions</h2><div class="actions tiles">' +
       '<button class="primary" type="button" id="vDl">Download PDF</button>' +
       '<button class="secondary" type="button" id="vPaid">' + (inv.paid ? 'Mark as not paid' : 'Mark as paid') + '</button>' +
       '<button class="secondary" type="button" id="vEdit">Edit</button>' +
-      '<button class="secondary" type="button" id="vCopy">Copy into a new invoice</button>' +
+      '<button class="secondary" type="button" id="vCopy" title="Copy into a new invoice">Copy as new</button>' +
       '<button class="secondary" type="button" id="vShare">Share link</button>' +
       '<button class="danger" type="button" id="vDel">Delete</button></div><div id="shareBox"></div><div id="confirmBox"></div><p class="status" id="status" role="status"></p></section>' +
     '<section class="card"><h2>Summary</h2><dl class="kv">' +
@@ -1576,6 +1606,7 @@ function renderRunSheet() {
     gs.addEventListener('keydown', e => { const tr = e.target.closest && e.target.closest('tr.srow'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
   }
   document.querySelectorAll('.wchip').forEach(b => b.addEventListener('click', () => { rs.week = b.dataset.w || null; renderRunSheet(); }));
+  { const wc = document.querySelector('.weekchips'), on = wc && wc.querySelector('.wchip[aria-pressed="true"]'); if (on && wc.scrollWidth > wc.clientWidth) wc.scrollLeft = Math.max(0, on.offsetLeft - (wc.clientWidth - on.offsetWidth) / 2); }
   if ($('rsInvoice')) $('rsInvoice').addEventListener('click', () => { draft = freshDraft(); draft.date = todayISO(); applyWeek(draft, rs.week, shown); store.set('draft', draft); go({ name: 'edit' }); });
   if ($('rsSave')) $('rsSave').addEventListener('click', () => { const v = $('rsLink').value.trim(); if (v && !sheetIdOf(v)) { say('That does not look like a Google Sheets link.', 'bad'); return; } sheetCfg.link = v; store.set('sheet', { link: v }); saveSettings(); rs.msg = { text: v ? 'Link saved. Checking the sheet…' : 'Link removed.', kind: 'ok' }; fetchRs(true).then(() => { if (!v || !rs.data) return; const pr = sheetProblem([rs.data]); rs.msg = pr ? { text: pr, kind: 'bad' } : { text: 'Connected: found ' + (rs.data.jobs || []).length + ' jobs in ' + (rs.data.src || 'the sheet').replace('Google Sheet, ', '') + '.', kind: 'ok' }; if (route.name === 'runsheet') renderRunSheet(); }); });
   $('rsFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) uploadSheet(f); });
