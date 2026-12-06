@@ -60,7 +60,7 @@ async function findCalendar(dav) {
 /* cfg: settings.calendar; creds: {appleId, appPassword} (write-only doc); doc: private/calendar from last time.
    Returns null when nothing changed, else { result: new private/calendar doc, wipe: true when the saved password should be deleted }. */
 export async function syncICloud({ cfg, creds, doc, jobs, today, force }) {
-  doc = doc && doc.kind === 'icloud' ? doc : {}; const events = Object.assign({}, doc.events || {});
+  doc = doc && doc.kind === 'icloud' ? doc : {}; const events = Object.assign({}, doc.events || {}), dates = Object.assign({}, doc.dates || {});
   const off = !cfg || !cfg.on || cfg.kind !== 'icloud';
   if (!creds || !creds.appleId || !creds.appPassword) return off ? null : { result: { kind: 'icloud', error: 'icloud-nocreds', at: Date.now(), events } };
   const dav = client(creds.appleId, creds.appPassword);
@@ -70,22 +70,27 @@ export async function syncICloud({ cfg, creds, doc, jobs, today, force }) {
       return { result: { kind: 'icloud', off: true, at: Date.now() }, wipe: true };
     }
     const from = addDays(today, -14), to = addDays(today, 120);
-    const want = new Map(); for (const j of jobs) if (j.date >= from && j.date <= to) { const x = icsFor(j); if (!want.has(x.id)) want.set(x.id, x); }
+    const want = new Map(); for (const j of jobs) if (j.date >= from && j.date <= to) { const x = icsFor(j); x.date = j.date; if (!want.has(x.id)) want.set(x.id, x); }
+    const monthOk = d => !Array.isArray(jobs.months) || jobs.months.includes(String(d).slice(0, 7));
     const hash = crypto.createHash('sha1').update([...want.values()].map(x => x.id + x.hash).sort().join(',')).digest('hex').slice(0, 20);
     if (!force && !doc.error && doc.calUrl && doc.hash === hash && doc.appleId === creds.appleId) return null;
     let calUrl = doc.appleId === creds.appleId ? doc.calUrl : null, made = !!doc.made;
     if (calUrl) { const chk = await dav('PROPFIND', calUrl, '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:displayname/></d:prop></d:propfind>', { depth: 0 }); if (chk.status === 404) calUrl = null; }
-    if (!calUrl) { const c = await findCalendar(dav); calUrl = c.url; made = c.made; Object.keys(events).forEach(k => delete events[k]); }
+    if (!calUrl) { const c = await findCalendar(dav); calUrl = c.url; made = c.made; Object.keys(events).forEach(k => delete events[k]); Object.keys(dates).forEach(k => delete dates[k]); }
     let added = 0, changed = 0, removed = 0;
     for (const [id, x] of want) {
-      if (events[id] === x.hash && !force) continue;
+      dates[id] = x.date; if (events[id] === x.hash && !force) continue;
       const r = await dav('PUT', calUrl + id + '.ics', x.body, { ct: 'text/calendar; charset=utf-8' });
       if (r.status >= 300) throw Object.assign(new Error('put ' + r.status), { code: 'icloud-failed' });
       if (events[id]) changed++; else added++; events[id] = x.hash;
     }
-    for (const id of Object.keys(events)) if (!want.has(id)) { const r = await dav('DELETE', calUrl + id + '.ics'); if (r.status < 300 || r.status === 404) { delete events[id]; removed++; } }
-    return { result: { kind: 'icloud', appleId: creds.appleId, calUrl, made, events, hash, count: want.size, added, changed, removed, at: Date.now(), error: '' } };
+    for (const id of Object.keys(events)) if (!want.has(id)) {
+      const d = dates[id] || '';
+      if (d && d < from) { delete events[id]; delete dates[id]; continue; }   // finished jobs stay in the calendar as a record
+      if (d ? !monthOk(d) : !(Array.isArray(jobs.months) && jobs.months.length >= 5)) continue;  // its month did not load this time: leave it
+      const r = await dav('DELETE', calUrl + id + '.ics'); if (r.status < 300 || r.status === 404) { delete events[id]; delete dates[id]; removed++; } }
+    return { result: { kind: 'icloud', appleId: creds.appleId, calUrl, made, events, dates, hash, count: want.size, added, changed, removed, at: Date.now(), error: '' } };
   } catch (e) {
-    return { result: Object.assign({}, doc, { kind: 'icloud', events, error: e.code || 'icloud-failed', at: Date.now() }) };
+    return { result: Object.assign({}, doc, { kind: 'icloud', events, dates, error: e.code || 'icloud-failed', at: Date.now() }) };
   }
 }

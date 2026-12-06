@@ -122,16 +122,20 @@ export function due(input) {
   // 3) run sheet changes (checked outside quiet hours; anything overnight is reported in the morning)
   const upcoming = jobs.filter(j => j.date >= today && j.date <= addDays(today, 45));
   if (!quiet) {
-    const cur = {}; upcoming.forEach(j => { cur[jobKey(j)] = { fp: fp(j), date: j.date, client: S(j.client, 60), j }; });
+    const loadedM = Array.isArray(jobs.months) ? jobs.months : null, monthOk = d => !loadedM || loadedM.includes(String(d).slice(0, 7));
+    const soon = addDays(today, 45);
+    const cur = {}; jobs.filter(j => j.date >= today).forEach(j => { cur[jobKey(j)] = { fp: fp(j), date: j.date, client: S(j.client, 60), j }; });
     if (state.jobs && prefs.sheet.on) {
       const lines = []; let nNew = 0, nChg = 0, nGone = 0;
       Object.keys(cur).forEach(k => { const o = state.jobs[k]; const c = cur[k];
+        if (c.date > soon) return;
         if (!o) { nNew++; lines.push('New: ' + first(c.client) + ' ' + dayLabel(c.date) + ' (' + place(c.j) + ')'); return; }
         if (o.fp !== c.fp) { const of = o.fp.split('¦'), nf = c.fp.split('¦'); const ch = FP.filter((f, i) => of[i] !== nf[i]).map(f => FP_NAMES[f]); nChg++; lines.push(first(c.client) + ' ' + dayLabel(c.date) + ': ' + ch.slice(0, 2).join(', ') + ' changed'); } });
-      Object.keys(state.jobs).forEach(k => { const o = state.jobs[k]; if (!cur[k] && o.date >= today) { nGone++; lines.push('Removed: ' + first(o.client) + ' ' + dayLabel(o.date)); } });
+      Object.keys(state.jobs).forEach(k => { const o = state.jobs[k]; if (!cur[k] && o.date >= today && o.date <= soon && monthOk(o.date)) { nGone++; lines.push('Removed: ' + first(o.client) + ' ' + dayLabel(o.date)); } });
       if (lines.length) send('sheet-' + today + '-' + now.mins, 'sheet', 'Run sheet updated' + (nNew ? ': ' + nNew + ' new booking' + (nNew === 1 ? '' : 's') : nChg ? ': ' + nChg + ' change' + (nChg === 1 ? '' : 's') : ''), lines.slice(0, 5).join(' · ') + (lines.length > 5 ? ' · and ' + (lines.length - 5) + ' more' : ''), 'runsheet');
     }
-    state.jobs = {}; Object.keys(cur).forEach(k => { state.jobs[k] = { fp: cur[k].fp, date: cur[k].date, client: cur[k].client }; });
+    const keep = {}; if (state.jobs) Object.keys(state.jobs).forEach(k => { const o = state.jobs[k]; if (o.date >= today && !monthOk(o.date)) keep[k] = o; });
+    state.jobs = keep; Object.keys(cur).forEach(k => { state.jobs[k] = { fp: cur[k].fp, date: cur[k].date, client: cur[k].client }; });
   }
   // 4) weekly invoice reminder, unless this week's invoice is already made
   if (prefs.invoice.on && !quiet && dow(today) === prefs.invoice.day && inWindow(now.mins, prefs.invoice.at)) {

@@ -98,7 +98,7 @@ export async function syncCalendar({ sa, cfg, doc, jobs, today, force }) {
       if (!old) { try { await api(sa, 'POST', '/calendars/' + encodeURIComponent(id) + '/events', Object.assign({ id: eid }, ev)); } catch (e) { if (e.status === 409) await api(sa, 'PUT', base + eid, Object.assign({ status: 'confirmed' }, ev)); else throw e; } added++; }
       else if (((old.extendedProperties || {}).private || {}).h !== ev.extendedProperties.private.h) { await api(sa, 'PUT', base + eid, ev); changed++; }
     }
-    for (const [eid, e] of have) if (!want.has(eid)) { const d = (e.start && (e.start.date || (e.start.dateTime || '').slice(0, 10))) || ''; if (d >= from && d <= to) { try { await api(sa, 'DELETE', base + eid); } catch (x) { if (x.status !== 404 && x.status !== 410) throw x; } removed++; } }
+    for (const [eid, e] of have) if (!want.has(eid)) { const d = (e.start && (e.start.date || (e.start.dateTime || '').slice(0, 10))) || ''; if (d >= from && d <= to && (!Array.isArray(jobs.months) || jobs.months.includes(d.slice(0, 7)))) { try { await api(sa, 'DELETE', base + eid); } catch (x) { if (x.status !== 404 && x.status !== 410) throw x; } removed++; } }
     return { id, email, shareTo: shared, hash, full: Date.now(), at: Date.now(), count: want.size, added, changed, removed, error: '' };
   } catch (e) {
     const error = e.reason === 'accessNotConfigured' || /has not been used|disabled/i.test(e.message) || (e.status === 403 && /accessNotConfigured|SERVICE_DISABLED/i.test(e.reason || '')) ? 'api-off' : e.code === 'auth' ? 'auth' : e.status === 403 ? 'denied' : 'failed';
