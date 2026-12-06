@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WJn6R1BbQ2LP/I3kHVjLOPlGij87GbG5zmUCDxaaaeI=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8DstJ680+bjbrLUIcUeXqUIw1sW3ioKfti8wfwqdHkA=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -664,6 +664,16 @@ a.primary.btnlink { font-weight: 600; background: var(--accent); color: var(--ac
   .splash.out { transform: none; filter: none; }
 }
 
+.amtf.check input { border-color: var(--warn); background: var(--warn-soft); } .amtwarn { display: block; font-size: 12px; color: var(--warn); margin-top: 4px; }
+.rwhy { margin: 0; } .rwhy.guess { color: var(--warn); }
+.rcptf .rwhy { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .rcpt { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; }
+  .rcpt img { width: 64px; max-height: 110px; object-fit: cover; object-position: top; }
+  .rcpt .rcptf { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rcpt .iconbtn { grid-column: 3; grid-row: 1; }
+  .rcptf > label.f:first-child { grid-column: 1 / -1; }
+}
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -1255,7 +1265,7 @@ function renderEditor() {
       '<section class="card"><h2>What you are charging for</h2>' +
         '<div class="tablebox"><table class="items" aria-label="Line items"><thead><tr><th style="width:34%">Description</th><th style="width:14%">Quantity</th><th style="width:14%">Unit</th><th style="width:16%">Rate ($)</th><th style="width:16%;text-align:right">Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>' +
         '<div class="addrow"><span class="addlabel">Add if needed:</span>' + extraItems().map((x, k) => '<button class="chip" type="button" data-add="x' + k + '">+ ' + esc(x.desc) + '</button>').join('') + '<button class="chip" type="button" data-add="fuel">+ More fuel</button><button class="chip" type="button" data-add="custom">+ Something else</button></div>' +
-        '<div class="rcptbar"><label class="secondary filebtn" for="rcptFiles">Add payment receipts</label><input id="rcptFiles" type="file" accept="image/*" multiple hidden><span class="hint">Pick photos or screenshots of your payment receipts (fuel, albums, Uber and so on). The amounts are read on this device and the receipts are added to the PDF as evidence.</span></div><div id="rcptBox"></div>' +
+        '<div class="rcptbar"><label class="secondary filebtn" for="rcptFiles">Add payment receipts</label><input id="rcptFiles" type="file" accept="image/*" multiple hidden><span class="hint">Pick photos or screenshots from your gallery (fuel, albums, pens, Uber). Boothkeepr reads the amount and works out what each one is, on this device, and adds the receipts to the PDF as evidence.</span></div><div id="rcptBox"></div>' +
         '<div id="overrideBox"></div>' +
         '<div class="totals"><span>Total</span><span class="v" id="tSub"></span>' +
         '<label class="check" for="fGst"><input id="fGst" type="checkbox"> Add GST (10%)</label><span class="v" id="tGst"></span>' +
@@ -2098,17 +2108,42 @@ async function ocr(dataUrl) {
     const base = new URL(OCR_BASE, location.href).href;
     ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false });
   }
-  const { data } = await ocrWorker.recognize(dataUrl);
+  const { data } = await ocrWorker.recognize(await ocrPrep(dataUrl));
   return data;
+}
+// second look for screenshots: big headline amounts (like CommBank's "-$72.15") are skipped by the reader at full size, so read a smaller copy as scattered text and add what it finds
+async function ocrSmall(dataUrl, first) {
+  try {
+    await ocrWorker.setParameters({ tessedit_pageseg_mode: '11' });
+    const { data } = await ocrWorker.recognize(await ocrPrep(dataUrl, 0.45));
+    const have = new Set((first.lines || []).map(l => (l.text || '').replace(/\s+/g, '').toLowerCase()));
+    const add = (data.lines || []).filter(l => { const k = (l.text || '').replace(/\s+/g, '').toLowerCase(); return k && !have.has(k); })
+      .map(l => ({ text: l.text, bbox: { x0: l.bbox.x0 / 0.45, x1: l.bbox.x1 / 0.45, y0: l.bbox.y0 / 0.45, y1: l.bbox.y1 / 0.45 } }));
+    return Object.assign({}, first, { lines: (first.lines || []).concat(add).sort((a, b) => a.bbox.y0 - b.bbox.y0) });
+  } catch (e) { return first; }
+  finally { try { await ocrWorker.setParameters({ tessedit_pageseg_mode: '3' }); } catch (e) {} }
+}
+// grey, high-contrast and big enough to read; dark-mode screenshots are flipped to dark text on white
+function ocrPrep(dataUrl, scale = 1) {
+  return new Promise(res => { const im = new Image();
+    im.onload = () => { try {
+      const k = Math.min(2.5, Math.max(1, 1400 / im.width)) * scale; const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height), px = d.data, n = px.length / 4; let sum = 0; const hist = new Uint32Array(256);
+      for (let i = 0; i < px.length; i += 4) { const v = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000 | 0; px[i] = v; sum += v; hist[v]++; }
+      const dark = sum / n < 110; let lo = 0, hi = 255, acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > n * 0.01) { lo = v; break; } } acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > n * 0.01) { hi = v; break; } }
+      const span = Math.max(40, hi - lo);
+      for (let i = 0; i < px.length; i += 4) { let v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / span)); if (dark) v = 255 - v; px[i] = px[i + 1] = px[i + 2] = v; }
+      g.putImageData(d, 0, 0); res(c.toDataURL('image/png'));
+    } catch (e) { res(dataUrl); } };
+    im.onerror = () => res(dataUrl); im.src = dataUrl; });
 }
 const STOP = /^(transaction details?|details|pending|completed|status|card|category|receipt|done|back|account|reference|description|merchant|share|report|help|location|view|available|balance|netbank|commbank|payment|bsb|from|to|mastercard|visa|debit|credit|purchase|amount|date|time|cancel|close|more|search|home|settings|inbox|transfer|notes?|add|edit|tags?|split|warranty|digital receipt|merchant details|contact|website|address|phone|abn|map|directions)$/i;
 function parseReceiptText(data) {
   const lines = (data.lines || []).map(l => ({ t: (l.text || '').replace(/\s+/g, ' ').trim(), h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 0, y: l.bbox ? l.bbox.y0 : 0 })).filter(l => l.t);
   const text = lines.map(l => l.t).join('\n');
   const money = /(-?)\s?\$\s?(\d{1,3}(?:,\d{3})*|\d+)[.,](\d{2})\b/;
-  let amount = null;
-  const withMoney = lines.filter(l => money.test(l.t)).sort((a, b) => b.h - a.h || a.y - b.y);
-  if (withMoney.length) { const m = withMoney[0].t.match(money); amount = Number(m[2].replace(/,/g, '') + '.' + m[3]); }
+  const { amount, amtSure, amtLine } = pickAmount(lines);
   // date: "Fri 17 Oct 2026", "17 October", "17/10/2026"; time is ignored
   let date = '';
   const dm = text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?(?:,?\s+(\d{4}))?/i) || null;
@@ -2124,17 +2159,71 @@ function parseReceiptText(data) {
   const merchant = ((top[0] || cands[0] || {}).t || '').replace(/[|_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
   const qm = text.match(/\b(?:qty|quantity)\s*[:=]?\s*(\d{1,2})\b/i) || text.match(/\b(\d{1,2})\s*[x×@]\s*\$?\s*\d/);
   const qtyRead = qm && +qm[1] >= 1 && +qm[1] <= 50 ? +qm[1] : 0;
-  return { amount, date, merchant, text, qtyRead };
+  return { amount, amtSure, amtLine, date, merchant, text, qtyRead };
+}
+// The amount paid: every money figure gets points like a person reading it would give
+// (next to TOTAL / EFTPOS / paid, big on the screen, has a $), and loses points for GST, subtotal, change, balance, per-litre prices and item lines.
+const AMT_GOOD = /\b(total|grand total|amount|amt|paid|you paid|eftpos|purchase|sale|charged|debit|card|payment|mastercard|visa|paywave|tap)\b/i;
+const AMT_BAD = /\b(gst|tax|incl|includes|sub\s?-?total|change|cash out|cash|rounding|balance|available|limit|saving|saved|you save|discount|points|rewards|was|rrp|tip|refund|credit limit|unit price|price\/l)\b/i;
+function pickAmount(lines) {
+  const hs = lines.map(l => l.h).filter(Boolean).sort((a, b) => a - b); const medH = hs[hs.length >> 1] || 1;
+  const cands = [];
+  lines.forEach((l, i) => {
+    const t = l.t.replace(/(\d)\s*[,.]\s*(\d{2})\b/g, '$1.$2').replace(/\bS(?=\d{1,4}\.\d{2}\b)/g, '$');
+    const re = /(-?)\s?(\$?)\s?(\d{1,3}(?:,\d{3})+|\d{1,5})\.(\d{2})\b(?!\s*(?:L|LT|LTR|litres?|liters?|%|kg|km)\b)(?!\s*\/)/gi; let m;
+    while ((m = re.exec(t))) {
+      const v = Number(m[3].replace(/,/g, '') + '.' + m[4]); if (!(v > 0 && v < 5000)) continue;
+      const prev = i > 0 ? lines[i - 1].t : '';
+      let sc = (m[2] ? 3 : 0) + Math.min(6, (l.h / medH - 1) * 4) + (m[1] ? 1.5 : 0);
+      const lab = t.slice(0, m.index) + ' ' + (t.length < 30 && !/\d\.\d{2}/.test(prev) ? prev : '');
+      if (AMT_GOOD.test(lab) && !/sub\s?-?total/i.test(lab)) sc += 5;
+      if (AMT_BAD.test(lab) || AMT_BAD.test(t.slice(m.index + m[0].length, m.index + m[0].length + 14))) sc -= 7;
+      if (/\d\s*[x×@]\s*\$?\d|\bqty\b/i.test(t)) sc -= 2;
+      if (/\/\s*(l|lt|ltr|litre)\b|per\s*l(itre)?\b|c\/l\b/i.test(t)) sc -= 6;
+      if (/^\s*-?\$?\s*[\d,]+\.\d{2}\s*(aud)?\s*$/i.test(t)) sc += 1;   // the figure is the whole line (how bank apps show it)
+      cands.push({ v, sc, t: l.t });
+    }
+  });
+  if (!cands.length) return { amount: null, amtSure: false, amtLine: '' };
+  cands.sort((a, b) => b.sc - a.sc || b.v - a.v);
+  const best = cands[0], other = cands.find(c => c.v !== best.v);
+  // TOTAL and EFTPOS lines often say the same figure; if the top two are both "total" lines, the bigger one is the amount paid (surcharge included)
+  let pick = best; if (other && other.sc >= best.sc - 0.5 && AMT_GOOD.test(other.t) && AMT_GOOD.test(best.t) && other.v > best.v && other.v - best.v < best.v * 0.05) pick = other;
+  const sure = best.sc >= 6 && (!other || best.sc - other.sc >= 2 || cands.every(c => c.v === best.v || c.sc < 3));
+  return { amount: pick.v, amtSure: sure, amtLine: pick.t };
 }
 const shopKey = s => String(s || '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ');
-function guessCategory(merchant) {
-  const learned = (settings.merchants || {})[shopKey(merchant)]; if (learned) return learned;
-  const m = String(merchant || '').toLowerCase();
-  if (/\b(bp|shell|caltex|ampol|7.?eleven|united|mobil|puma|liberty|metro petroleum|petrol|fuel|gull|apco|astron|eg group|reddy express|coles express|costco fuel|speedway|on the run|otr|vibe)\b/.test(m)) return 'Fuel';
-  if (/\buber\b(?!\s*eats)|\bdidi\b|\bola\b|taxi|13cabs|silver top/.test(m)) return 'Uber';
-  return '';
+const FUEL_SHOP = /\b(bp|shell|caltex|ampol|foodary|7.?eleven|united|mobil|puma|liberty|metro petroleum|petrol|fuel|fuels|gull|apco|astron|eg group|eg ampol|reddy express|coles express|costco fuel|speedway|on the run|otr|vibe|westside|freedom|budget petrol|choice petroleum|pearl|x convenience|servo)\b/;
+const FUEL_WORDS = /\b(unleaded|diesel|u91|ulp|e10|p95|p98|premium\s?9[58]|vortex|v.?power|ultimate\s?9|pump\s?(no\.?\s?)?\d|litres?|ltrs?|fuel)\b/i;
+const ALBUM_WORDS = /\b(albums?|photo\s?albums?|guest\s?books?|scrap\s?books?|photo\s?books?|memory\s?books?|slip.?in|self.?adhesive|polaroid\s?album)\b/i;
+const PEN_WORDS = /\b(pens?|sharpies?|markers?|textas?|gel\s?pens?|paint\s?pens?|posca|metallic|biros?|uni.?ball|pilot|stabilo|artline|bic)\b/i;
+const SUPPLY_SHOP = /\b(officeworks|kmart|big\s?w|typo|smiggle|target|spotlight|daiso|reject shop|dollar|jb hi|bunnings|amazon|temu|ebay|woolworths|coles(?!\s*express)|aldi|lincraft|riot|eckersley|newsagen\w*|news ?xpress|australia post|cotton on|best & less)\b/i;
+// the name used on your invoices for albums / pens (whatever you called them before), or a plain one
+function supplyLabel(kind) { const re = kind === 'pens' ? /\bpens?\b|marker|sharpie/i : /album/i; return categoryOptions(true).find(o => re.test(o)) || (kind === 'pens' ? 'Pens' : 'Albums'); }
+// how well an amount fits whole numbers of a past price (3 × $8.00 = $24.00)
+function priceFit(amount, cat) { const h = historyOf(cat); if (!h || !(amount > 0)) return null; const k = Math.round(amount / h.rate); if (k < 1 || k > 60) return null; const off = Math.abs(k * h.rate - amount); return off <= Math.max(0.05, amount * 0.02) ? { k, rate: h.rate, no: h.no, off } : null; }
+function guessCategory(merchant, text, amount) {
+  const learned = (settings.merchants || {})[shopKey(merchant)];
+  const m = String(merchant || '').toLowerCase(), t = String(text || '');
+  if (/\buber\b(?!\s*eats)|\bdidi\b|\bola\b|taxi|13cabs|silver top/.test(m) || /\buber\b(?!\s*eats)/i.test(t) && /\btrip\b/i.test(t)) return { cat: 'Uber', why: 'an Uber or taxi trip' };
+  if (FUEL_SHOP.test(m)) return { cat: 'Fuel', why: 'a fuel station (' + merchant + ')' };
+  const fw = t.match(FUEL_WORDS); if (fw && !ALBUM_WORDS.test(t)) return { cat: 'Fuel', why: '“' + fw[0] + '” is on the receipt' };
+  const aw = t.match(ALBUM_WORDS), pw = t.match(PEN_WORDS);
+  if (aw && pw) { // both on one receipt: go with whichever line has the bigger price
+    const lineVal = re => Math.max(0, ...t.split('\n').filter(l => re.test(l)).map(l => Math.max(0, ...(l.match(/\d{1,4}\.\d{2}/g) || []).map(Number))));
+    return lineVal(PEN_WORDS) > lineVal(ALBUM_WORDS) ? { cat: supplyLabel('pens'), why: 'pens are the bigger item on it (albums too: split it if needed)' } : { cat: supplyLabel('albums'), why: 'albums are the bigger item on it (pens too: split it if needed)' };
+  }
+  if (aw) return { cat: supplyLabel('albums'), why: '“' + aw[0] + '” is on the receipt' };
+  if (pw && !/\bpilot\b/i.test(pw[0]) || pw && /\bpens?\b/i.test(t)) return { cat: supplyLabel('pens'), why: '“' + pw[0] + '” is on the receipt' };
+  if (learned) return { cat: learned, why: 'you put ' + merchant + ' under ' + learned + ' before' };
+  // a shop where you buy supplies, or no clue at all: does the amount match what albums or pens cost on your past invoices?
+  const fits = ['albums', 'pens'].map(k => { const c = supplyLabel(k); const f = priceFit(amount, c); return f && { cat: c, f }; }).filter(Boolean).sort((a, b) => a.f.off - b.f.off || a.f.k - b.f.k);
+  if (fits.length) return { cat: fits[0].cat, why: 'the amount matches ' + fits[0].f.k + ' × ' + money(fits[0].f.rate) + ' (your ' + fits[0].cat.toLowerCase() + ' price on invoice ' + fits[0].f.no + ')', guess: fits.length > 1 || !SUPPLY_SHOP.test(m) };
+  if (SUPPLY_SHOP.test(m)) return { cat: supplyLabel('albums'), why: merchant + ' is a shop where supplies are bought; the item was not on the screenshot', guess: true };
+  return { cat: '', why: '' };
 }
-function categoryOptions() { const opts = ['Fuel', 'Uber']; extraItems().forEach(x => { if (!/attendant/i.test(x.desc) && !opts.some(o => o.toLowerCase() === x.desc.toLowerCase())) opts.push(x.desc); }); return opts; }
+function categoryOptions(raw) { const opts = ['Fuel', 'Uber']; extraItems().forEach(x => { if (!/attendant/i.test(x.desc) && !opts.some(o => o.toLowerCase() === x.desc.toLowerCase())) opts.push(x.desc); });
+  if (!raw) { if (!opts.some(o => /album/i.test(o))) opts.push('Albums'); if (!opts.some(o => /\bpens?\b|marker|sharpie/i.test(o))) opts.push('Pens'); } return opts; }
 
 // ----- reading fuel dockets, and filling quantities from past invoices -----
 const round3 = n => Math.round((n + Number.EPSILON) * 1000) / 1000;
@@ -2221,19 +2310,20 @@ function renderReceiptBox() {
     (it.state === 'reading' ? '<p class="hint">Reading…</p>' :
      '<div class="rcptf"><label class="f">Shop<input type="text" data-k="' + k + '" data-f="merchant" value="' + esc(it.merchant) + '"></label>' +
      '<label class="f">Date<input type="date" data-k="' + k + '" data-f="date" value="' + esc(it.date) + '"></label>' +
-     '<label class="f">Amount ($)<input type="text" inputmode="decimal" class="num" data-k="' + k + '" data-f="amount" value="' + (it.amount == null ? '' : esc(it.amount.toFixed(2))) + '"></label>' +
+     '<label class="f amtf' + (it.amount != null && it.amtSure === false && !it.amtTyped ? ' check' : '') + '">Amount ($)<input type="text" inputmode="decimal" class="num" data-k="' + k + '" data-f="amount" value="' + (it.amount == null ? '' : esc(it.amount.toFixed(2))) + '">' + (it.amount != null && it.amtSure === false && !it.amtTyped ? '<span class="amtwarn">Check this: read from “' + esc(String(it.amtLine || '').slice(0, 40)) + '”</span>' : '') + '</label>' +
      (/^fuel$/i.test(it.cat) ? '<label class="f">Litres<input type="text" inputmode="decimal" class="num" data-k="' + k + '" data-f="litres" value="' + (it.litres ? esc(trimNum(it.litres, 2)) : '') + '" placeholder="from the docket"></label>' : '') +
      (it.cat && !/^(fuel|uber|__new)$/i.test(it.cat) ? '<label class="f">How many' + (it.unit ? ' (' + esc(it.unit) + ')' : '') + '<input type="text" inputmode="numeric" class="num" data-k="' + k + '" data-f="qty" value="' + esc(it.qty || 1) + '"></label>' : '') +
      rcptNote(it) +
      '<label class="f">Goes on the invoice as<select data-k="' + k + '" data-f="cat"><option value="">Choose…</option>' + opts.map(o => '<option' + (o === it.cat ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '<option value="__new"' + (it.cat && !opts.includes(it.cat) ? ' selected' : '') + '>Something else…</option></select></label>' +
+     (it.cat && it.why && !it.catTyped ? '<p class="hint rwhy' + (it.catGuess ? ' guess' : '') + '">' + (it.catGuess ? 'Best guess: ' : 'Why ' + esc(it.cat) + ': ') + esc(it.why) + (it.catGuess ? '. Change it above if wrong.' : '') + '</p>' : '') +
      (it.cat === '__new' || (it.cat && !opts.includes(it.cat)) ? '<label class="f">Name for it<input type="text" data-k="' + k + '" data-f="catName" value="' + esc(it.cat === '__new' ? '' : it.cat) + '" placeholder="e.g. Albums"></label>' : '') +
      (it.amount == null ? '<p class="status bad">Could not find the amount. Type it in.</p>' : '') + '</div>') +
     '<button class="iconbtn" type="button" data-rm="' + k + '" aria-label="Remove this screenshot">×</button></div>').join('') + '</div>' +
     '<div class="actions"><button class="primary" type="button" id="rcptAdd"' + (ready.length && ready.every(i => i.amount != null && i.cat && i.cat !== '__new') ? '' : ' disabled') + '>Add ' + ready.length + ' receipt' + (ready.length === 1 ? '' : 's') + ' to the invoice</button><button class="secondary" type="button" id="rcptCancel">Cancel</button></div>';
   box.querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', () => { const it = rcpt.items[+el.dataset.k]; const f = el.dataset.f;
-    if (f === 'amount') it.amount = el.value.trim() === '' ? null : round2(num(el.value)); else if (f === 'catName') it.cat = el.value.trim() || '__new';
+    if (f === 'amount') { it.amount = el.value.trim() === '' ? null : round2(num(el.value)); it.amtTyped = true; } else if (f === 'catName') it.cat = el.value.trim() || '__new';
     else if (f === 'litres') { it.litres = el.value.trim() === '' ? null : Math.round(num(el.value) * 100) / 100 || null; it.est = ''; }
-    else if (f === 'cat') { it.cat = el.value; it.qtySet = false; if (/^fuel$/i.test(it.cat) && it.litres == null && it.text) { const ff = parseFuel(it.text, it.amount); it.litres = ff.litres; it.pplRead = ff.ppl; } }
+    else if (f === 'cat') { it.cat = el.value; it.qtySet = false; it.catTyped = true; if (/^fuel$/i.test(it.cat) && it.litres == null && it.text) { const ff = parseFuel(it.text, it.amount); it.litres = ff.litres; it.pplRead = ff.ppl; } }
     else if (f === 'qty') { it.qty = Math.max(1, Math.round(num(el.value)) || 1); it.qtySet = true; } else it[f] = el.value;
     if (f === 'amount' && /^fuel$/i.test(it.cat) && it.est) it.litres = null; // estimate again from the new amount
     fillFromReceipt(it); renderReceiptBox(); }));
@@ -2248,9 +2338,12 @@ async function readReceiptFiles(files) {
   renderReceiptBox();
   for (let k = start; k < rcpt.items.length; k++) {
     const it = rcpt.items[k];
-    try { const r = parseReceiptText(await ocr(it.img.data)); Object.assign(it, { merchant: r.merchant, date: r.date, amount: r.amount, cat: guessCategory(r.merchant), qtyRead: r.qtyRead, text: r.text });
-      const f = parseFuel(r.text, r.amount); if (!it.cat && (f.litres || f.ppl)) it.cat = 'Fuel';
-      if (/^fuel$/i.test(it.cat)) Object.assign(it, { litres: f.litres, pplRead: f.ppl, amount: f.amount != null ? f.amount : it.amount });
+    try { let d = await ocr(it.img.data), r = parseReceiptText(d);
+      if (!r.amtSure) { d = await ocrSmall(it.img.data, d); const r2 = parseReceiptText(d); if (r2.amount != null && (r2.amtSure || r.amount == null)) r = r2; }
+      const g = guessCategory(r.merchant, r.text, r.amount);
+      Object.assign(it, { merchant: r.merchant, date: r.date, amount: r.amount, amtSure: r.amtSure, amtLine: r.amtLine, cat: g.cat, why: g.why, catGuess: !!g.guess, qtyRead: r.qtyRead, text: r.text });
+      const f = parseFuel(r.text, r.amount); if (!it.cat && (f.litres || f.ppl)) { it.cat = 'Fuel'; it.why = 'litres are on the receipt'; }
+      if (/^fuel$/i.test(it.cat)) { if (f.amount != null && f.amount !== it.amount) it.amtSure = true; Object.assign(it, { litres: f.litres, pplRead: f.ppl, amount: f.amount != null ? f.amount : it.amount }); }
       fillFromReceipt(it); }
     catch (e) { it.note = 'unread'; }
     it.state = 'ready'; renderReceiptBox();
