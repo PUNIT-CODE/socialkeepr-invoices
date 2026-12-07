@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8DstJ680+bjbrLUIcUeXqUIw1sW3ioKfti8wfwqdHkA=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qagWZp/xQRM+QD8E2acHYvmzg/uQIoCk8wSEic98mAs=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -674,6 +674,24 @@ a.primary.btnlink { font-weight: 600; background: var(--accent); color: var(--ac
   .rcpt .iconbtn { grid-column: 3; grid-row: 1; }
   .rcptf > label.f:first-child { grid-column: 1 / -1; }
 }
+.camgo { display: inline-flex; align-items: center; gap: 7px; } .camgo svg { flex: none; }
+html.camopen, html.camopen body { overflow: hidden; }
+.camov { position: fixed; inset: 0; z-index: 9999; background: #000; color: #fff; touch-action: none; }
+.camov video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camframe { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(78vw, 56vh); aspect-ratio: 3 / 4.4; border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(0,0,0,.45); }
+.camframe i { position: absolute; width: 28px; height: 28px; border: 3px solid #fff; }
+.camframe i:nth-child(1) { left: -3px; top: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; } .camframe i:nth-child(2) { right: -3px; top: -3px; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; }
+.camframe i:nth-child(3) { left: -3px; bottom: -3px; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; } .camframe i:nth-child(4) { right: -3px; bottom: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
+.camflash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; } .camflash.go { animation: camflash .35s ease-out; } @keyframes camflash { from { opacity: .85; } to { opacity: 0; } }
+.camtop { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; }
+.camtip { flex: 1; text-align: center; font-size: 13px; opacity: .9; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.camx, .camtorch { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 18px; flex: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.camtorch.on { background: #ffd60a; color: #000; }
+.cambar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 16px 16px calc(env(safe-area-inset-bottom) + 18px); background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.camthumbs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; } .camthumbs::-webkit-scrollbar { display: none; }
+.camthumb { flex: none; width: 44px; height: 58px; padding: 0; border: 2px solid #fff; border-radius: 8px; overflow: hidden; background: #222; } .camthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.camshoot { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: none; padding: 4px; } .camshoot span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; transition: transform .1s; } .camshoot:active span { transform: scale(.88); }
+.camdone { justify-self: end; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #ffd60a; color: #000; font-weight: 600; } .camdone:disabled { background: rgba(255,255,255,.25); color: rgba(255,255,255,.7); }
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -1265,7 +1283,7 @@ function renderEditor() {
       '<section class="card"><h2>What you are charging for</h2>' +
         '<div class="tablebox"><table class="items" aria-label="Line items"><thead><tr><th style="width:34%">Description</th><th style="width:14%">Quantity</th><th style="width:14%">Unit</th><th style="width:16%">Rate ($)</th><th style="width:16%;text-align:right">Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>' +
         '<div class="addrow"><span class="addlabel">Add if needed:</span>' + extraItems().map((x, k) => '<button class="chip" type="button" data-add="x' + k + '">+ ' + esc(x.desc) + '</button>').join('') + '<button class="chip" type="button" data-add="fuel">+ More fuel</button><button class="chip" type="button" data-add="custom">+ Something else</button></div>' +
-        '<div class="rcptbar"><label class="secondary filebtn" for="rcptFiles">Add payment receipts</label><input id="rcptFiles" type="file" accept="image/*" multiple hidden><span class="hint">Pick photos or screenshots from your gallery (fuel, albums, pens, Uber). Boothkeepr reads the amount and works out what each one is, on this device, and adds the receipts to the PDF as evidence.</span></div><div id="rcptBox"></div>' +
+        '<div class="rcptbar"><button type="button" class="secondary camgo" id="rcptCam"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Take photo</button><label class="secondary filebtn" for="rcptFiles">Add from gallery</label><input id="rcptFiles" type="file" accept="image/*" multiple hidden><input id="rcptSnap" type="file" accept="image/*" capture="environment" hidden><span class="hint">Snap paper receipts with the camera, or pick screenshots from your gallery (fuel, albums, pens, Uber). Boothkeepr reads the amount and works out what each one is, on this device, and adds the receipts to the PDF and the share link.</span></div><div id="rcptBox"></div>' +
         '<div id="overrideBox"></div>' +
         '<div class="totals"><span>Total</span><span class="v" id="tSub"></span>' +
         '<label class="check" for="fGst"><input id="fGst" type="checkbox"> Add GST (10%)</label><span class="v" id="tGst"></span>' +
@@ -1315,6 +1333,8 @@ function renderEditor() {
     msg.className = 'status ok'; msg.textContent = 'Found ' + s.count + ' job' + (s.count === 1 ? '' : 's') + ' on ' + s.days + (s.attHours ? ', with ' + fmtNum(s.attHours) + ' attendant hrs (' + s.att.map(x => x.j.client.split(' ')[0] + ' ' + dayLabel(x.j.date)).join(', ') + ')' : ', no attendant hours') + '. Check the fuel and hours, then save.' + (prob ? ' ' + prob : '');
   });
   $('rcptFiles').addEventListener('change', e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) readReceiptFiles(fs); });
+  $('rcptSnap').addEventListener('change', e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) readReceiptFiles(fs, { photo: true }); });
+  $('rcptCam').addEventListener('click', () => openReceiptCamera(fs => readReceiptFiles(fs, { photo: true }), () => $('rcptSnap').click()));
   renderReceiptBox();
   renderRows(); edited(true);
 }
@@ -2102,14 +2122,53 @@ function shrinkImage(file, maxSide = 1600, q = 0.72) {
     im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('not an image')); }; im.src = url; });
 }
 let ocrWorker = null;
-async function ocr(dataUrl) {
+async function ocr(dataUrl, photo) {
   if (!ocrWorker) {
     await loadLib('tess', 'Tesseract');
     const base = new URL(OCR_BASE, location.href).href;
     ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false });
   }
-  const { data } = await ocrWorker.recognize(await ocrPrep(dataUrl));
+  const { data } = await ocrWorker.recognize(await ocrPrep(dataUrl, 1, photo));
   return data;
+}
+// ---- in-app camera for paper receipts: a frame to line the receipt up in, snap several, each photo is cropped to the frame ----
+async function openReceiptCamera(done, fallback) {
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { fallback(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } }); }
+  catch (e) { if (e && e.name === 'NotAllowedError') say('Camera access is off for Boothkeepr, so the normal camera opened instead. To use the in-app camera: Settings › Safari › Camera › Allow.'); fallback(); return; }
+  const shots = []; const track = stream.getVideoTracks()[0]; let torch = false;
+  const ov = document.createElement('div'); ov.className = 'camov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Take a photo of a receipt');
+  ov.innerHTML = '<video playsinline muted autoplay></video><div class="camframe"><i></i><i></i><i></i><i></i></div><div class="camflash"></div>' +
+    '<div class="camtop"><button type="button" class="camx" aria-label="Close">✕</button><span class="camtip">Fit the receipt inside the frame · lay it flat · good light</span><button type="button" class="camtorch" aria-label="Torch" hidden>⚡︎</button></div>' +
+    '<div class="cambar"><div class="camthumbs" aria-live="polite"></div><button type="button" class="camshoot" aria-label="Take photo"><span></span></button><button type="button" class="camdone" disabled>Done</button></div>';
+  document.body.appendChild(ov); document.documentElement.classList.add('camopen');
+  const v = ov.querySelector('video'); v.srcObject = stream; try { await v.play(); } catch (e) {}
+  try { const caps = track.getCapabilities ? track.getCapabilities() : {}; if (caps.torch) ov.querySelector('.camtorch').hidden = false; } catch (e) {}
+  const close = (send) => { try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} ov.remove(); document.documentElement.classList.remove('camopen'); document.removeEventListener('visibilitychange', onHide); window.removeEventListener('popstate', onBack); if (send && shots.length) done(shots); };
+  const onHide = () => { if (document.hidden) close(true); }; const onBack = () => close(true);
+  document.addEventListener('visibilitychange', onHide); window.addEventListener('popstate', onBack);
+  const thumbs = ov.querySelector('.camthumbs'), doneBtn = ov.querySelector('.camdone');
+  const refresh = () => { doneBtn.disabled = !shots.length; doneBtn.textContent = shots.length ? 'Done (' + shots.length + ')' : 'Done'; };
+  ov.querySelector('.camx').onclick = () => { if (shots.length && !confirm('Keep the ' + shots.length + ' photo' + (shots.length === 1 ? '' : 's') + ' you took?')) close(false); else close(true); };
+  doneBtn.onclick = () => close(true);
+  ov.querySelector('.camtorch').onclick = async e => { torch = !torch; try { await track.applyConstraints({ advanced: [{ torch }] }); e.currentTarget.classList.toggle('on', torch); } catch (x) {} };
+  ov.querySelector('.camshoot').onclick = async () => {
+    const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return;
+    if (shots.length >= LIMITS.receiptsPerBatch) { ov.querySelector('.camtip').textContent = 'That is the most for one go. Tap Done, then take more.'; return; }
+    // the frame on screen, mapped back onto the camera picture (the video fills the screen like object-fit: cover)
+    const box = ov.getBoundingClientRect(), fr = ov.querySelector('.camframe').getBoundingClientRect();
+    const k = Math.max(box.width / vw, box.height / vh), ox = (box.width - vw * k) / 2, oy = (box.height - vh * k) / 2;
+    const pad = 0.04; let sx = (fr.left - box.left - ox) / k, sy = (fr.top - box.top - oy) / k, sw = fr.width / k, sh = fr.height / k;
+    sx -= sw * pad; sy -= sh * pad; sw *= 1 + 2 * pad; sh *= 1 + 2 * pad; sx = Math.max(0, sx); sy = Math.max(0, sy); sw = Math.min(vw - sx, sw); sh = Math.min(vh - sy, sh);
+    const c = document.createElement('canvas'); c.width = Math.round(sw); c.height = Math.round(sh); c.getContext('2d').drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    ov.querySelector('.camflash').classList.remove('go'); void ov.offsetWidth; ov.querySelector('.camflash').classList.add('go');
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9)); if (!blob) return;
+    const file = new File([blob], 'receipt-' + (shots.length + 1) + '.jpg', { type: 'image/jpeg' }); shots.push(file);
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'camthumb'; t.title = 'Remove this photo'; const im = new Image(); im.src = URL.createObjectURL(blob); t.appendChild(im);
+    t.onclick = () => { const i = shots.indexOf(file); if (i >= 0) shots.splice(i, 1); URL.revokeObjectURL(im.src); t.remove(); refresh(); };
+    thumbs.appendChild(t); thumbs.scrollLeft = thumbs.scrollWidth; refresh();
+  };
 }
 // second look for screenshots: big headline amounts (like CommBank's "-$72.15") are skipped by the reader at full size, so read a smaller copy as scattered text and add what it finds
 async function ocrSmall(dataUrl, first) {
@@ -2124,11 +2183,19 @@ async function ocrSmall(dataUrl, first) {
   finally { try { await ocrWorker.setParameters({ tessedit_pageseg_mode: '3' }); } catch (e) {} }
 }
 // grey, high-contrast and big enough to read; dark-mode screenshots are flipped to dark text on white
-function ocrPrep(dataUrl, scale = 1) {
+function ocrPrep(dataUrl, scale = 1, photo = false) {
   return new Promise(res => { const im = new Image();
     im.onload = () => { try {
       const k = Math.min(2.5, Math.max(1, 1400 / im.width)) * scale; const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+      if (photo) { // a camera photo of paper: even out shadows and uneven light so the text stands out
+        const sw = Math.max(8, Math.round(c.width / 24)), sh = Math.max(8, Math.round(c.height / 24)); const b = document.createElement('canvas'); b.width = sw; b.height = sh;
+        const bg = b.getContext('2d'); bg.filter = 'blur(2px)'; bg.drawImage(c, 0, 0, sw, sh);
+        const big = document.createElement('canvas'); big.width = c.width; big.height = c.height; const bc = big.getContext('2d'); bc.imageSmoothingQuality = 'high'; bc.drawImage(b, 0, 0, c.width, c.height);
+        const fg = g.getImageData(0, 0, c.width, c.height), bk = bc.getImageData(0, 0, c.width, c.height).data, q = fg.data;
+        for (let i = 0; i < q.length; i += 4) for (let ch = 0; ch < 3; ch++) q[i + ch] = Math.min(255, q[i + ch] * 255 / Math.max(30, bk[i + ch]));
+        g.putImageData(fg, 0, 0);
+      }
       const d = g.getImageData(0, 0, c.width, c.height), px = d.data, n = px.length / 4; let sum = 0; const hist = new Uint32Array(256);
       for (let i = 0; i < px.length; i += 4) { const v = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000 | 0; px[i] = v; sum += v; hist[v]++; }
       const dark = sum / n < 110; let lo = 0, hi = 255, acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > n * 0.01) { lo = v; break; } } acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > n * 0.01) { hi = v; break; } }
@@ -2331,14 +2398,14 @@ function renderReceiptBox() {
   if ($('rcptCancel')) $('rcptCancel').addEventListener('click', () => { rcpt.items = []; renderReceiptBox(); });
   if ($('rcptAdd')) $('rcptAdd').addEventListener('click', addReceiptsToDraft);
 }
-async function readReceiptFiles(files) {
+async function readReceiptFiles(files, opts = {}) {
   const start = rcpt.items.length;
   if (files.length > LIMITS.receiptsPerBatch) files = files.slice(0, LIMITS.receiptsPerBatch);
-  for (const f of files) { if (tooBig(f) || (f.type && !/^image\//.test(f.type))) continue; try { rcpt.items.push({ state: 'reading', img: await shrinkImage(f), merchant: '', date: '', amount: null, cat: '' }); } catch (e) {} }
+  for (const f of files) { if (tooBig(f) || (f.type && !/^image\//.test(f.type))) continue; try { rcpt.items.push({ state: 'reading', img: await shrinkImage(f, opts.photo ? 2000 : 1600, opts.photo ? 0.8 : 0.72), photo: !!opts.photo, merchant: '', date: '', amount: null, cat: '' }); } catch (e) {} }
   renderReceiptBox();
   for (let k = start; k < rcpt.items.length; k++) {
     const it = rcpt.items[k];
-    try { let d = await ocr(it.img.data), r = parseReceiptText(d);
+    try { let d = await ocr(it.img.data, it.photo), r = parseReceiptText(d);
       if (!r.amtSure) { d = await ocrSmall(it.img.data, d); const r2 = parseReceiptText(d); if (r2.amount != null && (r2.amtSure || r.amount == null)) r = r2; }
       const g = guessCategory(r.merchant, r.text, r.amount);
       Object.assign(it, { merchant: r.merchant, date: r.date, amount: r.amount, amtSure: r.amtSure, amtLine: r.amtLine, cat: g.cat, why: g.why, catGuess: !!g.guess, qtyRead: r.qtyRead, text: r.text });
