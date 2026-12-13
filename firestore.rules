@@ -10,6 +10,18 @@ service cloud.firestore {
     // Receipt photos for share links. Each photo is encrypted on the sender's device; the key is only inside the
     // password-locked link, so a stored copy is useless on its own. Anyone with the exact id can fetch the
     // encrypted copy until the link expires; nobody can list them; only the sender can create or delete them.
+    match /l/{code} {
+      // short invoice links (.../invoice41): the invoice inside is locked with the link's password
+      function okLink(d) {
+        return d.keys().hasOnly(['owner', 'exp', 'd', 'at']) && d.owner == request.auth.uid
+          && d.exp is timestamp && d.exp < request.time + duration.value(400, 'd') && d.d is string && d.d.size() < 300000;
+      }
+      allow get: if code.matches('invoice[0-9A-Za-z-]{1,40}') && resource.data.exp > request.time;
+      allow list: if false;
+      allow create: if request.auth != null && code.matches('invoice[0-9A-Za-z-]{1,40}') && okLink(request.resource.data);
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid && okLink(request.resource.data);
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
     match /shares/{sid} {
       allow get: if sid.matches('s[A-Za-z0-9_-]{10,30}') && resource.data.exp > request.time;
       allow list, update: if false;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qagWZp/xQRM+QD8E2acHYvmzg/uQIoCk8wSEic98mAs=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PC9XXdn1TwPcOODtDJ7WfHhAJYxsl/ud+U9xKRY6eVE=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -3983,7 +3983,9 @@ async function offerBio() {
    The invoice is encrypted in the browser (AES-GCM, key from the password with PBKDF2) and the result
    is placed after the # in the link. The part after # is never sent to any server; only someone with
    the password can open it. */
-const SHARE_BASE = 'https://punit-code.github.io/socialkeepr-invoices/';
+// the address links start with: the app's own web address once it has its own domain, otherwise the GitHub one
+const SHARE_BASE = location.protocol === 'https:' && !/(^|\.)github\.io$/.test(location.hostname) ? location.origin + '/' : 'https://punit-code.github.io/socialkeepr-invoices/';
+const SHORT_RE = /^invoice[0-9A-Za-z-]{1,40}$/;
 const b64u = { enc: u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
   dec: s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; } };
 async function streamThrough(u8, stream) { const out = new Response(new Blob([u8]).stream().pipeThrough(stream)); return new Uint8Array(await out.arrayBuffer()); }
@@ -4028,8 +4030,7 @@ async function uploadShareFiles(inv, days, onStep) {
 // in the share viewer: fetch and unlock the photos
 async function loadShareFiles(rc, onEach) {
   await loadLib('fb', 'SKFB'); const F = window.SKFB;
-  let app; try { app = F.initializeApp(FIREBASE_CONFIG, 'bkshare'); } catch (e) { app = F.initializeApp(FIREBASE_CONFIG, 'bkshare' + Date.now()); }
-  const fs = F.initializeFirestore(app, {});
+  const fs = await shareFs();
   const key = await crypto.subtle.importKey('raw', b64u.dec(rc.fk), { name: 'AES-GCM' }, false, ['decrypt']);
   const out = [];
   await Promise.all((rc.files || []).slice(0, 50).map(async (f, i) => {
@@ -4081,15 +4082,33 @@ async function makeShareLink(inv, pw, days, rc) {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await pwKey(pw, salt), data));
   const all = new Uint8Array(1 + 16 + 12 + ct.length); all[0] = flag; all.set(salt, 1); all.set(iv, 17); all.set(ct, 29);
-  return SHARE_BASE + '#inv=' + b64u.enc(all);
+  const token = b64u.enc(all);
+  // short link: the locked invoice is stored under "invoice41" and the link is just .../invoice41 (same password lock as before)
+  if (mode === 'cloud' && cloud.user && window.SKFB) {
+    const F = window.SKFB, base = 'invoice' + String(inv.no).replace(/[^0-9A-Za-z-]/g, '').slice(0, 30);
+    const exp = new Date(Date.now() + (days ? days : 365) * 864e5 + 3600e3);
+    for (const code of [base, base + '-' + b64u.enc(crypto.getRandomValues(new Uint8Array(3))).replace(/[^0-9A-Za-z]/g, 'x').toLowerCase().slice(0, 4)]) {
+      if (!SHORT_RE.test(code)) break;
+      try { await F.setDoc(F.doc(cloud.fs, 'l', code), { owner: cloud.user.uid, exp, d: token, at: new Date() }); return SHARE_BASE + code; } catch (e) { /* the name is someone else's: try with a short ending */ }
+    }
+  }
+  return SHARE_BASE + '#inv=' + token;
 }
+// the public part of the database, for people opening a link (no sign-in)
+let shareFsP = null;
+function shareFs() { return shareFsP || (shareFsP = (async () => { await loadLib('fb', 'SKFB'); const F = window.SKFB;
+  let app; try { app = F.initializeApp(FIREBASE_CONFIG, 'bkshare'); } catch (e) { app = F.initializeApp(FIREBASE_CONFIG, 'bkshare' + Date.now()); }
+  return F.initializeFirestore(app, {}); })()); }
+async function fetchShortToken(code) { const F = window.SKFB || (await loadLib('fb', 'SKFB'), window.SKFB); const d = await F.getDoc(F.doc(await shareFs(), 'l', code)); return d.exists() ? d.data().d : null; }
 async function openShareLink(token, pw) {
   const all = b64u.dec(token); const flag = all[0];
   const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(17, 29) }, await pwKey(pw, all.slice(1, 17)), all.slice(29)));
   const bytes = flag === 1 ? await streamThrough(plain, new DecompressionStream('deflate-raw')) : plain;
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-const shareToken = (location.hash.match(/^#inv=([A-Za-z0-9_-]+)$/) || [])[1] || null;
+const shortCode = (() => { const m = location.pathname.match(/\/(invoice[0-9A-Za-z-]{1,40})\/?$/i); const c = m ? m[1] : new URLSearchParams(location.search).get('l'); return c && SHORT_RE.test(c) ? c : null; })();
+const shareToken = (location.hash.match(/^#inv=([A-Za-z0-9_-]+)$/) || [])[1] || (shortCode ? '@' + shortCode : null);
+let shortTok = null;
 function renderShareViewer() {
   document.querySelector('.app').hidden = true;
   const box = document.createElement('div'); box.className = 'shareview'; box.id = 'shareView'; document.body.appendChild(box);
@@ -4099,7 +4118,13 @@ function renderShareViewer() {
     e.preventDefault(); const pw = $('pwIn').value; if (!pw) return;
     $('pwGo').disabled = true; $('pwMsg').className = 'status'; $('pwMsg').textContent = 'Opening…';
     try {
-      const p = await openShareLink(shareToken, pw);
+      let tok = shareToken;
+      if (shortCode && !location.hash.startsWith('#inv=')) {
+        if (!shortTok) { try { shortTok = await fetchShortToken(shortCode); } catch (x) { shortTok = null; } }
+        if (!shortTok) { $('pwGo').disabled = false; $('pwMsg').className = 'status bad'; $('pwMsg').textContent = navigator.onLine ? 'This link has expired or no longer exists. Ask the sender for a new one.' : 'You are offline. Connect to the internet and try again.'; return; }
+        tok = shortTok;
+      }
+      const p = await openShareLink(tok, pw);
       if (p.exp && Date.now() > p.exp) { $('pwGo').disabled = false; $('pwMsg').className = 'status bad'; $('pwMsg').textContent = 'This link has expired. Ask the sender for a new one.'; return; }
       p.inv = cleanInvoice(p.inv); if (!p.inv) throw new Error('bad');
       Object.assign(profile, { name: S(p.name, 80), tfn: S(p.tfn, 20) }); // shown on this invoice only; nothing is saved
