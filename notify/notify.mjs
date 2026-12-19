@@ -70,10 +70,11 @@ for (const u of users.docs) {
     try {
       const br = ref.collection('private').doc('bizstats'); const bs = await br.get(); const prev = bs.exists ? bs.data() : {};
       const ask = Number(settings.bizAsk) || 0;
-      if (!prev.at || Date.now() - prev.at > 6 * 3600e3 || ask > prev.at) {
+      if (!prev.at || Date.now() - prev.at > 6 * 3600e3 || ask > prev.at || (prev.unmapped > 0 && Date.now() - prev.at > 20 * 60e3)) {
         let r = bizCache.get(settings.sheetLink);
         if (!r) { r = await collectBiz({ link: settings.sheetLink, now, geo: Object.assign({}, prev.geo || {}) }); bizCache.set(settings.sheetLink, r); }
-        if (r) { await br.set({ at: Date.now(), json: JSON.stringify(r.jobs), loaded: r.loaded, failed: r.failed, geo: r.geo }); console.log('business stats: ' + r.jobs.length + ' jobs over ' + r.loaded.length + ' months' + (r.failed.length ? ', ' + r.failed.length + ' month(s) not read' : '') + ', ' + r.looked + ' new place(s) mapped'); }
+        if (r) { const unmapped = [...new Set(r.jobs.map(j => j.sub).filter(Boolean))].filter(x => !(x.toLowerCase() in r.geo)).length;
+          await br.set({ at: Date.now(), json: JSON.stringify(r.jobs), loaded: r.loaded, failed: r.failed, geo: r.geo, unmapped }); console.log('business stats: ' + r.jobs.length + ' jobs over ' + r.loaded.length + ' months' + (r.failed.length ? ', ' + r.failed.length + ' month(s) not read' : '') + ', ' + r.looked + ' new place(s) mapped, ' + unmapped + ' still to map'); }
       }
     } catch (e) { console.log('business stats: could not update (' + (e.code || e.message || 'error').toString().slice(0, 60) + ')'); }
     const plans = {};
