@@ -70,7 +70,7 @@ for (const u of users.docs) {
     try {
       const br = ref.collection('private').doc('bizstats'); const bs = await br.get(); const prev = bs.exists ? bs.data() : {};
       const ask = Number(settings.bizAsk) || 0;
-      if (!prev.at || Date.now() - prev.at > 6 * 3600e3 || ask > prev.at || (prev.unmapped > 0 && Date.now() - prev.at > 20 * 60e3)) {
+      if (!prev.at || Date.now() - prev.at > 6 * 3600e3 || ask > prev.at || (prev.unmapped !== 0 && Date.now() - prev.at > 20 * 60e3)) {
         let r = bizCache.get(settings.sheetLink);
         if (!r) { r = await collectBiz({ link: settings.sheetLink, now, geo: Object.assign({}, prev.geo || {}) }); bizCache.set(settings.sheetLink, r); }
         if (r) { const unmapped = [...new Set(r.jobs.map(j => j.sub).filter(Boolean))].filter(x => !(x.toLowerCase() in r.geo)).length;
