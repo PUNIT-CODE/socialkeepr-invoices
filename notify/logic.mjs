@@ -62,6 +62,13 @@ export function parseClock(str, assumePm) {
   let h = +m[1], mi = +(m[2] || 0); if (h > 23 || mi > 59) return null; let ap = m[3] || (s.match(/\b(am|pm)\b/) || [])[1] || '';
   if (/^p/.test(ap) && h < 12) h += 12; else if (/^a/.test(ap) && h === 12) h = 0; else if (!ap && assumePm && h < 9) h += 12; return h * 60 + mi;
 }
+// same test as the app: an attendant job (attendant column, or "attendant" written elsewhere on the row)
+const ATT_NO = /\b(no|not|without|un)\s*-?\s*attend|unattended|drop\s*-?\s*off\s*only|^\s*(no|n|none|nil|n\/?a|-|–|0|x)\s*$/i;
+export function isAttJob(j) {
+  const n = String(j.staffNote || '');
+  if (n.trim() && !ATT_NO.test(n) && /attend|\batt\b|\bstaff(ed)?\b|\bfull\b|\bstay\b|^\s*(yes|y)\s*$|\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)\b/i.test(n)) return true;
+  return [j.event, j.notes, j.props, j.contact2, j.album].some(x => /attendant/i.test(String(x || '')) && !ATT_NO.test(String(x || '')));
+}
 export function boothRange(t) {
   const m = String(t || '').match(/(\d{1,2}(?::\d{2})?\s*(?:[AaPp][Mm])?)\s*(?:-|–|to)\s*(\d{1,2}(?::\d{2})?\s*(?:[AaPp][Mm])?)/);
   if (!m) return null; const ap = (String(t).match(/[AaPp][Mm]/g) || []);
@@ -108,7 +115,7 @@ export function due(input) {
     const cnt = {}; jobs.forEach(j => { const k = S(j.style, 12).toUpperCase(); if (k) cnt[k] = (cnt[k] || 0) + 1; }); const usual = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '';
     const odd = j => j.style && usual && S(j.style, 12).toUpperCase() !== usual;
     if (t.length) send('tomorrow-' + tomorrow, 'tomorrow', (t.length === 1 ? '1 job' : t.length + ' jobs') + ' tomorrow (' + dayLabel(tomorrow) + ')' + (t.some(odd) ? ' · ' + S(t.find(odd).style, 12).toUpperCase() + ' setup!' : ''),
-      t.map(j => when(j) + ' ' + first(j.client) + ' – ' + place(j) + (j.style ? ' (' + (odd(j) ? '⚠ ' + S(j.style, 12).toUpperCase() + ', not your usual ' + usual : S(j.style, 12).toUpperCase()) + ')' : '')).join(' · '), 'runsheet');
+      t.map(j => when(j) + ' ' + first(j.client) + ' – ' + place(j) + (j.style ? ' (' + (odd(j) ? '⚠ ' + S(j.style, 12).toUpperCase() + ', not your usual ' + usual : S(j.style, 12).toUpperCase()) + ')' : '') + (isAttJob(j) ? ' · ATTENDANT job, you stay' : '')).join(' · '), 'runsheet');
   }
   // 2) things to confirm in the next two days, with the evening digest
   if (prefs.confirm.on && !quiet && inWindow(now.mins, prefs.tomorrow.at)) {

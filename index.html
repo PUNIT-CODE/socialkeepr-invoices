@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PC9XXdn1TwPcOODtDJ7WfHhAJYxsl/ud+U9xKRY6eVE=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X8qsSck/B12bEjVu2xiR0yrkljIPPfyIaHTyMQksfA0=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -291,13 +291,13 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 .dayblock h3 .dcount { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--muted); }
 .jobs { display: flex; flex-direction: column; gap: 12px; }
 .job { display: grid; grid-template-columns: 96px minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 12px; overflow: hidden; }
-.job.hasatt { border-left-color: var(--accent); } .job.haschk { border-left-color: var(--warn); }
+.job.hasatt { box-shadow: inset 0 0 0 2px var(--att); } .job.haschk { border-left-color: var(--warn); }
 .jtime { padding: 16px 12px; background: var(--field); display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
 .jtime b { font-size: 19px; font-variant-numeric: tabular-nums; line-height: 1.1; } .jtime span { font-size: 13px; color: var(--muted); }
 .jmain { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .jtop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .jtop h4 { margin: 0; font-size: 17px; }
 .jtags { display: flex; flex-wrap: wrap; gap: 6px; } .tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--field); border: 1px solid var(--line); color: var(--muted); }
-.tag.att { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; } .tag.chk { background: var(--warn-soft); border-color: transparent; color: var(--warn); font-weight: 600; }
+.tag.att { background: var(--att); border-color: transparent; color: #fff; font-weight: 700; } .tag.chk { background: var(--warn-soft); border-color: transparent; color: var(--warn); font-weight: 600; }
 .jaddr { display: flex; gap: 6px; align-items: flex-start; color: var(--fg); text-decoration: none; font-size: 14px; line-height: 1.35; padding: 8px 10px; border-radius: 8px; background: var(--field); border: 1px solid var(--line); }
 .jaddr svg { color: var(--accent); flex: none; margin-top: 1px; } .jaddr span { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .jaddr:hover { border-color: var(--accent); }
 .jhours { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
@@ -692,6 +692,15 @@ html.camopen, html.camopen body { overflow: hidden; }
 .camthumb { flex: none; width: 44px; height: 58px; padding: 0; border: 2px solid #fff; border-radius: 8px; overflow: hidden; background: #222; } .camthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .camshoot { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: none; padding: 4px; } .camshoot span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; transition: transform .1s; } .camshoot:active span { transform: scale(.88); }
 .camdone { justify-self: end; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #ffd60a; color: #000; font-weight: 600; } .camdone:disabled { background: rgba(255,255,255,.25); color: rgba(255,255,255,.7); }
+:root { --att: #7c3aed; --att-soft: #efe7ff; }
+@media (prefers-color-scheme: dark) { :root { --att-soft: #2a1d4a; } }
+.attbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--att); color: #fff; font-size: 14px; margin: 2px 0 6px; }
+.attbar svg { flex: none; } .attbar b { font-weight: 700; }
+.attchip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--att); color: #fff; font-weight: 700; font-size: 12px; white-space: nowrap; }
+.attchip.mini { margin-left: 6px; padding: 1px 7px; font-size: 11px; letter-spacing: .03em; vertical-align: 1px; }
+.gsheet td.c-att small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.gsheet tr.att > td { background-image: linear-gradient(var(--att-soft), var(--att-soft)); }
+.gsheet tr.att > td.c-n { box-shadow: inset -4px 0 0 var(--att); }
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -1451,11 +1460,23 @@ function boothHours(t) {
   let a = h24(m[1], m[2], m[3] || m[6]), b = h24(m[4], m[5], m[6] || m[3]);
   if (b <= a) b += 24; return round2(b - a);
 }
-function attendantHours(job) {
-  const n = job.staffNote || ''; if (!/attend/i.test(n)) return 0;
-  const m = n.match(/(\d+(?:\.\d+)?)\s*(?:h\b|hr|hrs|hou|hour)/i);
-  return m ? Number(m[1]) : boothHours(job.booth);
+// An attendant job: the attendant column (left of the date) says so ("Attendant", "ATT 3hrs", "Yes", "Full night", "4 hrs"),
+// or "attendant" is written in the event, notes or other columns. "No attendant", "drop off" and the like do not count.
+const ATT_NO = /\b(no|not|without|un)\s*-?\s*attend|unattended|drop\s*-?\s*off\s*only|^\s*(no|n|none|nil|n\/?a|-|–|0|x)\s*$/i;
+function attendantText(job) {
+  const n = String(job.staffNote || '');
+  if (n.trim() && !ATT_NO.test(n) && /attend|\batt\b|\bstaff(ed)?\b|\bfull\b|\bstay\b|^\s*(yes|y)\s*$|\d+(?:\.\d+)?\s*(?:h|hr|hrs|hours?)\b/i.test(n)) return n;
+  const other = [job.event, job.notes, job.props, job.contact2, job.album].map(x => String(x || '')).find(x => /attendant/i.test(x) && !ATT_NO.test(x));
+  return other || '';
 }
+function attendantHours(job) {
+  const n = attendantText(job); if (!n) return 0;
+  const m = n.match(/(\d+(?:\.\d+)?)\s*(?:h\b|hr|hrs|hou|hour)/i) || (/^\s*\d+(?:\.\d+)?\s*$/.test(String(job.staffNote || '')) && String(job.staffNote).match(/(\d+(?:\.\d+)?)/));
+  return m ? Number(m[1]) : (boothHours(job.booth) || 1);
+}
+// the banner on the job card
+function attBanner(j) { const h = attendantHours(j); if (!h) return ''; const br = boothRange(j.booth);
+  return '<div class="attbar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M4.5 20.5c.6-4.2 3.7-6.6 7.5-6.6s6.9 2.4 7.5 6.6z"/></svg><span><b>Attendant job</b> · you stay ' + fmtNum(h) + ' hr' + (h === 1 ? '' : 's') + (br ? ' (' + hm(br.start) + ' to ' + hm(br.end).replace(' (next day)', '') + ')' : '') + '</span></div>'; }
 function cellText(c) { if (c == null) return ''; return S(c, 400).replace(/\u00a0/g, ' ').trim(); }
 // grid: array of rows (arrays of text). Each job is two rows: details on the first, venue/address on the second.
 function jobsFromGrid(grid) {
@@ -1791,7 +1812,8 @@ function sheetCellInner(j, k, first, d) {
   if (k === 'booth') { const br = boothRange(j.booth); return '<td class="c-time"><b>' + esc(br ? hm(br.start) : v) + '</b>' + (br ? '<span> – ' + esc(hm(br.end).replace(' (next day)', '')) + '</span>' : '') + '</td>'; }
   if (k === 'floorplan' || k === 'notes' || k === 'props' || k === 'parking') return '<td class="c-wide' + warn + '">' + linkify(v) + '</td>';
   if (k === 'date') return '<th scope="row" class="c-date' + (first ? '' : ' cont') + '">' + (first ? '<b>' + DAYNAME[d.getDay()].slice(0, 3) + '</b> ' + d.getDate() + ' ' + MONTHS[d.getMonth()] : '') + '</th>';
-  if (k === 'client') return '<td class="c-client"><b>' + esc(v || 'Client') + '</b>' + (sheetChanges[jobKey(j)] ? '<i class="cdot ' + (sheetChanges[jobKey(j)].type === 'new' ? 'new' : 'chg') + '" title="' + esc(sheetChanges[jobKey(j)].type === 'new' ? 'New booking' : 'Updated: ' + sheetChanges[jobKey(j)].fields.join(', ')) + '"></i>' : '') + '</td>';
+  if (k === 'staffNote' && attendantHours(j)) return '<td class="c-att"><span class="attchip">Attendant ' + fmtNum(attendantHours(j)) + 'h</span>' + (v && !/^\s*(attendant|att|yes|y)\s*$/i.test(v) ? '<small>' + esc(v) + '</small>' : '') + '</td>';
+  if (k === 'client') return '<td class="c-client"><b>' + esc(v || 'Client') + '</b>' + (attendantHours(j) ? '<span class="attchip mini" title="Attendant job: you stay ' + fmtNum(attendantHours(j)) + ' hrs">ATT ' + fmtNum(attendantHours(j)) + 'h</span>' : '') + (sheetChanges[jobKey(j)] ? '<i class="cdot ' + (sheetChanges[jobKey(j)].type === 'new' ? 'new' : 'chg') + '" title="' + esc(sheetChanges[jobKey(j)].type === 'new' ? 'New booking' : 'Updated: ' + sheetChanges[jobKey(j)].fields.join(', ')) + '"></i>' : '') + '</td>';
   if (k === 'phone') { const c = contactsFor(j)[0]; return '<td>' + (c ? '<a href="tel:' + esc(c.num) + '" class="clink">' + esc(showPhone(c.num)) + '</a>' : esc(v)) + '</td>'; }
   if (k === 'addr') return '<td class="c-wide">' + (v ? '<a class="clink" href="' + esc(mapsHref(j)) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : '') + '</td>';
   if (k === 'style') { const s2 = styleOf(j); return '<td class="c-style">' + (s2 ? '<span class="stylechip ' + (s2 === 'GLAM' ? 'glam' : s2 === 'PRINTSY' ? 'printsy' : '') + (oddStyle(j) ? ' odd' : '') + '">' + (oddStyle(j) ? '⚠ ' : '') + esc(s2) + '</span>' : '') + '</td>'; }
@@ -1807,7 +1829,7 @@ function sheetTable(byDay) {
     return byDay[day].slice().sort((a, b) => ((boothRange(a.booth) || {}).start || 0) - ((boothRange(b.booth) || {}).start || 0)).map((j, i) => { n++; jobIndex.set(jobKey(j), j);
       const k = jobKey(j); const open = rs.openRow === k;
       const st = styleOf(j);
-      return '<tr class="srow' + (day === t ? ' today' : '') + (i === 0 ? ' dfirst' : '') + (di % 2 ? ' band' : '') + (open ? ' sel' : '') + (st === 'GLAM' ? ' st-glam' : st === 'PRINTSY' ? ' st-printsy' : '') + (oddStyle(j) ? ' odd' : '') + '" data-row="' + esc(k) + '" data-day="' + day + '" tabindex="0" aria-expanded="' + open + '"><td class="c-n">' + n + '</td>' + COLS.map(([, key]) => sheetCell(j, key, i === 0, d)).join('') + '</tr>' +
+      return '<tr class="srow' + (day === t ? ' today' : '') + (i === 0 ? ' dfirst' : '') + (di % 2 ? ' band' : '') + (open ? ' sel' : '') + (st === 'GLAM' ? ' st-glam' : st === 'PRINTSY' ? ' st-printsy' : '') + (oddStyle(j) ? ' odd' : '') + (attendantHours(j) ? ' att' : '') + '" data-row="' + esc(k) + '" data-day="' + day + '" tabindex="0" aria-expanded="' + open + '"><td class="c-n">' + n + '</td>' + COLS.map(([, key]) => sheetCell(j, key, i === 0, d)).join('') + '</tr>' +
         (open ? '<tr class="sdetail"><td class="c-n"></td><td colspan="' + COLS.length + '"><div class="sdcard">' + jobCard(j) + '</div></td></tr>' : ''); }).join(''); }).join('');
   return '<div class="gsheet" id="gsheet" role="region" aria-label="Run sheet table" tabindex="0"><table><thead><tr><th class="c-n"></th>' + COLS.map(([h, k]) => '<th scope="col" class="h-' + k + '">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="hint sheethint">Tap a row to see the whole job with call, map and message buttons. Scroll sideways for more columns.</p>';
@@ -1837,7 +1859,7 @@ function jobCard(j) {
       '<div class="jtop"><h4>' + esc((j.client || 'Client').replace(/\s+/g, ' ').trim()) + '</h4>' + changeBadge(j) + (xx && xx.notes.length ? '<span class="tag notetag">' + NOTE_SVG + xx.notes.length + ' note' + (xx.notes.length === 1 ? '' : 's') + '</span>' : '') + '</div>' +
       '<div class="jtags">' + (j.event ? '<span class="tag">' + esc(j.event) + '</span>' : '') + (att ? '<span class="tag att">Attendant ' + fmtNum(att) + ' hrs</span>' : j.staffNote ? '<span class="tag">' + esc(j.staffNote) + '</span>' : '') +
         (chk.length ? '<span class="tag chk">Check: ' + esc(chk.join(', ')) + '</span>' : '') + '</div>' +
-      styleBanner(j) +
+      attBanner(j) + styleBanner(j) +
       (addr ? '<a class="jaddr" href="' + esc(mapsHref(j)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>' + esc(addr) + '</span></a>' : '') +
       (hoursFor(j) && !hoursFor(j).home ? '<p class="jhours">' + esc(hoursText(hoursFor(j), j.date)) + '</p>' : '') +
       '<div class="facts">' + fact('Set up from', j.setup) + fact('Guests arrive', j.arrival) + fact('Pick up', j.pickup) + '</div>' + extrasHTML(j) +
@@ -2474,7 +2496,8 @@ const cloud = {
     this.user = u; mode = 'cloud'; loaded = false; this.status = 'syncing'; render(); splash.need('invoices', 'profile', 'settings', 'sheet'); splash.ok('auth');
     // member record (role is set to staff here; a manager role can only be given from the Firebase console)
     try { const me = await F.getDoc(window.SKFB.doc(this.fs, 'users', u.uid)); const base = { email: u.email || '', name: u.displayName || profile.name || '', updatedAt: new Date().toISOString() };
-      if (!me.exists()) await F.setDoc(window.SKFB.doc(this.fs, 'users', u.uid), Object.assign({ role: 'staff', createdAt: base.updatedAt }, base)); else await F.updateDoc(window.SKFB.doc(this.fs, 'users', u.uid), base); } catch (e) {}
+      if (!me.exists()) await F.setDoc(window.SKFB.doc(this.fs, 'users', u.uid), Object.assign({ role: 'staff', createdAt: base.updatedAt }, base));
+      else { const upd = { email: base.email, updatedAt: base.updatedAt }; if (!String((me.data() || {}).name || '').trim() && base.name) upd.name = base.name; await F.updateDoc(window.SKFB.doc(this.fs, 'users', u.uid), upd); } } catch (e) {}
     let first = true;
     this.unsub.push(F.onSnapshot(this.col('invoices'), { includeMetadataChanges: true }, snap => {
       invoices = cleanList(snap.docs.map(d => d.data())); loaded = true;
