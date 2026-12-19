@@ -8,6 +8,7 @@ import { melbNow, due, csvRows, jobsFromGrid, tabNames, addDays, invoiceWeekStar
 import { syncCalendar } from './calendar.mjs';
 import { syncICloud } from './icloud.mjs';
 import { sheetExtras } from './sheetnotes.mjs';
+import { collectBiz } from './bizstats.mjs';
 import crypto from 'node:crypto';
 
 const VAPID_PUBLIC = 'BL4N88QauaPsao5-d21dYEzxsA1ZJ_Tk-8j8R6XrFJeEqLfQb2qHCJWft4BPxa4Mk9KI7GF6rOyYQY7HG8IreJE';
@@ -20,7 +21,7 @@ const db = admin.firestore();
 const now = melbNow(process.env.FAKE_NOW ? new Date(process.env.FAKE_NOW) : new Date());
 
 const money = n => '$' + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const sheetCache = new Map(); const extrasCache = new Map();
+const sheetCache = new Map(); const extrasCache = new Map(); const bizCache = new Map();
 async function sheetJobs(link) {
   const m = String(link || '').match(/\/d\/(?:e\/)?([a-zA-Z0-9_-]{20,})/); if (!m) return null; const id = m[1];
   if (sheetCache.has(id)) return sheetCache.get(id);
@@ -65,6 +66,16 @@ for (const u of users.docs) {
       if (!cur.exists || cur.data().h !== h) await xr.set({ h, at: Date.now(), error: ex.error || '', jobs: ex.jobs || {} });
       if (ex.error) console.log('sheet notes:', ex.error); else { const v = Object.values(ex.jobs || {}); console.log('sheet notes: ' + v.length + ' job(s) with ' + v.reduce((n, x) => n + x.notes.length, 0) + ' note(s) and ' + v.reduce((n, x) => n + x.links.length, 0) + ' link(s)'); }
     } catch (e) { console.log('sheet notes: could not save'); }
+    // business dashboard numbers: the whole run sheet history, every 6 hours (or sooner when asked from the app)
+    try {
+      const br = ref.collection('private').doc('bizstats'); const bs = await br.get(); const prev = bs.exists ? bs.data() : {};
+      const ask = Number(settings.bizAsk) || 0;
+      if (!prev.at || Date.now() - prev.at > 6 * 3600e3 || ask > prev.at) {
+        let r = bizCache.get(settings.sheetLink);
+        if (!r) { r = await collectBiz({ link: settings.sheetLink, now, geo: Object.assign({}, prev.geo || {}) }); bizCache.set(settings.sheetLink, r); }
+        if (r) { await br.set({ at: Date.now(), json: JSON.stringify(r.jobs), loaded: r.loaded, failed: r.failed, geo: r.geo }); console.log('business stats: ' + r.jobs.length + ' jobs over ' + r.loaded.length + ' months' + (r.failed.length ? ', ' + r.failed.length + ' month(s) not read' : '') + ', ' + r.looked + ' new place(s) mapped'); }
+      }
+    } catch (e) { console.log('business stats: could not update (' + (e.code || e.message || 'error').toString().slice(0, 60) + ')'); }
     const plans = {};
     for (const d of [now.iso, addDays(now.iso, -1)]) { const p = await ref.collection('private').doc('plan-' + d).get(); if (p.exists) { try { plans[d] = JSON.parse(p.data().json || 'null'); } catch (e) {} } }
     const st = stateSnap.exists ? stateSnap.data() : {};

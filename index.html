@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2jL0DTgZ6pYmWVy9pP+j49wNtLonkrDIG14cVwxwNhQ=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8kw4VTT6yPtZx4TDe9+GOmQVB1c1nCtbd6bwNeBndnY=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -703,6 +703,27 @@ html.camopen, html.camopen body { overflow: hidden; }
 .gsheet tr.att > td.c-n { box-shadow: inset -4px 0 0 var(--att); }
 .pwauto { display: flex; flex-direction: column; gap: 4px; } .pwauto > span { font-size: 13px; color: var(--muted); font-weight: 600; }
 .pwauto code { font-size: 17px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: var(--field); border: 1px solid var(--line); align-self: flex-start; } .pwauto small { color: var(--muted); font-size: 12px; }
+.anlsw { margin-left: auto; } .pagehead .anlsw + .seg { margin-left: 8px; }
+.bizyr { margin: 0 0 14px; flex-wrap: wrap; }
+.bizsum ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .bizsum li { line-height: 1.45; } .bizsum b.up { color: #15803d; } .bizsum b.down { color: #b91c1c; }
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .cardhead h2 { margin: 0; }
+.bzbars { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 7px; }
+.bzbars li { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; grid-template-areas: "l b v" "l b e"; align-items: center; column-gap: 10px; font-size: 14px; }
+.bzbars .bzl { grid-area: l; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bzbars .bzt { grid-area: b; height: 12px; background: var(--field); border-radius: 6px; overflow: hidden; }
+.bzbars .bzt i { display: block; height: 100%; background: var(--accent); border-radius: 6px; } .bzbars b { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
+.bzbars em { grid-area: e; font-style: normal; font-size: 12px; color: var(--muted); text-align: right; }
+.sub3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 0; }
+.chartscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; } .bizchart { min-width: 560px; width: 100%; height: auto; display: block; }
+.bizchart .gl { stroke: var(--line); } .bizchart .yl { font-size: 11px; fill: var(--muted); text-anchor: end; } .bizchart .xl { font-size: 11px; fill: var(--muted); text-anchor: middle; } .bizchart .xl.yr { font-weight: 700; fill: var(--ink, currentColor); }
+.bizchart .vl { font-size: 10px; fill: var(--muted); text-anchor: middle; }
+.bjobs { fill: var(--accent); } .bbest { fill: #16a34a; } .bfut { fill: var(--accent); opacity: .3; } .bfutc { fill: #64748b; opacity: .25; } .bprofit { fill: #16a34a; } .bcost { fill: #94a3b8; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: -1px; } .key.bjobs, .key.bfut { background: var(--accent); } .key.bfut { opacity: .3; } .key.bbest, .key.bprofit { background: #16a34a; } .key.bcost { background: #94a3b8; }
+.mapwrap { max-width: 380px; margin: 4px auto 8px; } .bizmap { width: 100%; height: auto; display: block; }
+.bizmap .ring { fill: none; stroke: var(--line); stroke-dasharray: 4 4; } .bizmap .ringl, .bizmap .compass { font-size: 10px; fill: var(--muted); } .bizmap .compass { text-anchor: middle; font-weight: 700; }
+.bizmap .dot { fill-opacity: .75; stroke: #fff; stroke-width: 1; } .bizmap .cbd { fill: #111; } .bizmap .cbdl { font-size: 11px; font-weight: 700; fill: var(--ink, currentColor); }
+@media (prefers-color-scheme: dark) { .bizmap .cbd { fill: #fff; } .bizmap .dot { stroke: #111; } }
+.bizfoot { margin-top: 10px; }
+@media (max-width: 600px) { .anlsw { margin-left: 0; } .bzbars li { grid-template-columns: minmax(80px, 40%) 1fr auto; font-size: 13px; } }
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -882,7 +903,10 @@ function cleanSettings(d) {
   const calendar = cs ? { on: cs.on === true, kind: cs.kind === 'google' ? 'google' : 'icloud', email: /^[^@\s]{1,100}@[^@\s]{1,100}\.[^@\s]{1,40}$/.test(S(cs.email, 200)) ? S(cs.email, 200) : '', syncAt: typeof cs.syncAt === 'number' && isFinite(cs.syncAt) ? Math.floor(cs.syncAt) : 0 } : null;
   const ap = d && d.autopilot && typeof d.autopilot === 'object' ? d.autopilot : null;
   const autopilot = ap ? { on: ap.on === true, send: ap.send === 'ask' ? 'ask' : 'auto', boss: S(ap.boss, 30).replace(/[^\d+ ()-]/g, ''), pw: S(ap.pw, 40) || 'tax-invoice', days: num(ap.days, 0, 365, 30), match: S(ap.match, 60) || 'Transaction details', runAt: typeof ap.runAt === 'number' && isFinite(ap.runAt) ? Math.floor(ap.runAt) : 0 } : null;
-  return { merchants: m, sheetLink: S(d && d.sheetLink, 300), templates: tp, route, venueHours: vh, ...(notify ? { notify } : {}), ...(calendar ? { calendar } : {}), ...(autopilot ? { autopilot } : {}), routeEngine: d && d.routeEngine === 'free' ? 'free' : 'auto', mapsKey: /^[A-Za-z0-9_-]{0,60}$/.test(S(d && d.mapsKey, 60)) ? S(d && d.mapsKey, 60) : '' };
+  const bz = d && d.biz && typeof d.biz === 'object' ? d.biz : null; const nn = (v, a, b, x) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : x; };
+  const biz = bz ? { prices: bz.prices === 'full' ? 'full' : 'sale', extraHour: nn(bz.extraHour, 0, 2000, 100), prints: nn(bz.prints, 0, 2000, 30), fixed: nn(bz.fixed, 0, 1e6, 0), eventRate: nn(bz.eventRate, 0, 5000, 0), attRate: nn(bz.attRate, 0, 1000, 0), fuelJob: nn(bz.fuelJob, -1, 2000, -1), suppliesJob: nn(bz.suppliesJob, -1, 2000, -1) } : null;
+  const bizAsk = d && typeof d.bizAsk === 'number' && isFinite(d.bizAsk) ? Math.floor(d.bizAsk) : 0;
+  return { ...(biz ? { biz } : {}), ...(bizAsk ? { bizAsk } : {}), merchants: m, sheetLink: S(d && d.sheetLink, 300), templates: tp, route, venueHours: vh, ...(notify ? { notify } : {}), ...(calendar ? { calendar } : {}), ...(autopilot ? { autopilot } : {}), routeEngine: d && d.routeEngine === 'free' ? 'free' : 'auto', mapsKey: /^[A-Za-z0-9_-]{0,60}$/.test(S(d && d.mapsKey, 60)) ? S(d && d.mapsKey, 60) : '' };
 }
 function tooBig(f, max = LIMITS.uploadBytes) { return !f || f.size > max; }
 
@@ -2511,6 +2535,7 @@ const cloud = {
     this.unsub.push(F.onSnapshot(window.SKFB.doc(this.fs, 'users', u.uid), s => { const m = s.data() || {}; this.member = Object.assign({}, m, { name: S(m.name, 40), photo: safePhoto(m.photo), phone: S(m.phone, 20) }); renderSide(); if (route.name === 'account' && !$('pfName')) render(); }));
     setTimeout(watchNotifs, 0);
     const fresh = s => !s.metadata.fromCache || !navigator.onLine; let profSeen = false;
+    this.unsub.push(F.onSnapshot(this.ref('private', 'bizstats'), x => { try { const d = x.exists() ? x.data() : null; bizX = d ? { at: d.at, jobs: JSON.parse(d.json || '[]'), geo: d.geo || {}, loaded: d.loaded || [], failed: d.failed || [] } : null; } catch (e) { bizX = null; } if (route.name === 'analytics' && anl.view === 'biz') renderBusiness(); }, () => {}));
     this.unsub.push(F.onSnapshot(this.ref('private', 'sheetx'), x => { sheetX = x.exists() ? x.data() : null; if (route.name === 'runsheet') renderRunSheet(); }, () => {}));
     this.unsub.push(F.onSnapshot(this.ref('private', 'profile'), { includeMetadataChanges: true }, s => { const d = s.data(); if (d) { const n = S(d.name, 80), t = S(d.tfn, 20); const changed = n !== profile.name || t !== profile.tfn || !s.metadata.fromCache && !profSeen; profile.name = n; profile.tfn = t; if (changed && route.name !== 'edit') render(); } if (!s.metadata.fromCache) profSeen = true; if (fresh(s)) splash.ok('profile'); }, () => splash.ok('profile')));
     let sheetStarted = false;
@@ -2546,7 +2571,7 @@ const cloud = {
   delReceipt(id) { return window.SKFB.deleteDoc(window.SKFB.doc(this.col('receipts'), id)); },
   saveProfile(p) { return window.SKFB.setDoc(this.ref('private', 'profile'), { name: S(p.name, 80), tfn: S(p.tfn, 20) }); },
   saveMember(d) { d = Object.assign({}, d); if ('name' in d) d.name = S(d.name, 40); if ('phone' in d) d.phone = S(d.phone, 20); if ('photo' in d) d.photo = safePhoto(d.photo); return window.SKFB.updateDoc(window.SKFB.doc(this.fs, 'users', this.user.uid), Object.assign({ updatedAt: new Date().toISOString() }, d)); },
-  saveSettings() { return window.SKFB.setDoc(this.ref('private', 'settings'), cleanSettings({ merchants: settings.merchants, sheetLink: sheetCfg.link, templates: settings.templates, route: settings.route, mapsKey: settings.mapsKey, venueHours: settings.venueHours, routeEngine: settings.routeEngine, notify: settings.notify, calendar: settings.calendar, autopilot: settings.autopilot })).catch(() => {}); },
+  saveSettings() { return window.SKFB.setDoc(this.ref('private', 'settings'), cleanSettings({ merchants: settings.merchants, sheetLink: sheetCfg.link, templates: settings.templates, route: settings.route, mapsKey: settings.mapsKey, venueHours: settings.venueHours, routeEngine: settings.routeEngine, notify: settings.notify, calendar: settings.calendar, autopilot: settings.autopilot, biz: settings.biz, bizAsk: settings.bizAsk })).catch(() => {}); },
   async signOutAll() {
     const F = window.SKFB;
     const saved = await Promise.race([F.waitForPendingWrites(this.fs).then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 6000))]);
@@ -3649,7 +3674,7 @@ function invBreakdown(inv) {
   const rowsSum = ACATS.reduce((a, c) => a + o[c.k], 0); const all = totalsOf(inv).all; if (Math.abs(all - rowsSum) > 0.009) o.other += all - rowsSum;
   return o;
 }
-const anl = { period: '12m', sel: null, a: null, b: null, cat: null };
+const anl = { period: '12m', sel: null, a: null, b: null, cat: null, view: store.get('anlView', 'me') === 'biz' ? 'biz' : 'me' };
 const monthKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 const monthName = k => { const [y, m] = k.split('-').map(Number); return MONTH_FULL[m - 1] + ' ' + y; };
 const monthShort = k => { const [y, m] = k.split('-').map(Number); return MONTHS[m - 1]; };
@@ -3715,7 +3740,201 @@ function sheetStats() {
 }
 function hbars(rows, color) { const max = Math.max(...rows.map(r => r[1]), 1);
   return '<div class="hbars">' + rows.map(([l, v, c]) => '<div class="hb"><span class="hl">' + esc(l) + '</span><span class="ht"><i style="width:' + (v / max * 100) + '%;background:' + (c || color) + '"></i></span><span class="hv">' + v + '</span></div>').join('') + '</div>'; }
+// ---------------- Business dashboard (whole run sheet, Melbourne) ----------------
+// Numbers come from users/{uid}/private/bizstats, which the reminder service refreshes every 6 hours from every month tab of the run sheet.
+// Money is an estimate: Social Keepr's advertised prices (socialkeepr.com.au, checked Dec 2026) and costs worked out from your own invoices.
+let bizX = null;
+const biz = { yr: 'last12' };
+const SK_PRICES = { // socialkeepr.com.au: home page 40% off deal (Printsy Pod) and the pricing page (full prices)
+  sale: { 3: 500, 4: 550, 5: 595 }, full: { 3: 799, 4: 899, 5: 999 }, ai: { 3: 999, 4: 1099, 5: 1199 }, card: { 3: 999, 4: 1199, 5: 1399 } };
+const BIZ_DEF = { prices: 'sale', extraHour: 100, prints: 30, fixed: 0, eventRate: 0, attRate: 0, fuelJob: -1, suppliesJob: -1 };
+function bizCfg() { return Object.assign({}, BIZ_DEF, settings.biz || {}); }
+const CBD = [-37.8136, 144.9631];
+function kmFrom(a, b) { const R = 6371, t = Math.PI / 180; const dLa = (b[0] - a[0]) * t, dLo = (b[1] - a[1]) * t; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function bearing(a, b) { const t = Math.PI / 180; const y = Math.sin((b[1] - a[1]) * t) * Math.cos(b[0] * t), x = Math.cos(a[0] * t) * Math.sin(b[0] * t) - Math.sin(a[0] * t) * Math.cos(b[0] * t) * Math.cos((b[1] - a[1]) * t); return (Math.atan2(y, x) / t + 360) % 360; }
+const REGIONS = [
+  { k: 'inner', label: 'Inner Melbourne', color: '#c2187f' }, { k: 'north', label: 'North', color: '#2563c9' }, { k: 'nw', label: 'North-West', color: '#0f8a8f' },
+  { k: 'west', label: 'West', color: '#e08a00' }, { k: 'ne', label: 'North-East', color: '#7c3aed' }, { k: 'east', label: 'East', color: '#16a34a' },
+  { k: 'se', label: 'South-East', color: '#dc2626' }, { k: 'bay', label: 'Bayside & South', color: '#0891b2' }, { k: 'geelong', label: 'Geelong & Surf Coast', color: '#a16207' },
+  { k: 'mp', label: 'Mornington Peninsula', color: '#be185d' }, { k: 'regional', label: 'Regional Victoria', color: '#64748b' }, { k: 'unknown', label: 'Not on the map yet', color: '#b8b3bd' }];
+function regionOf(ll) {
+  if (!ll) return 'unknown'; const km = kmFrom(CBD, ll), b = bearing(CBD, ll);
+  if (ll[0] < -37.95 && ll[1] < 144.62 && km < 110) return 'geelong';
+  if (ll[0] < -38.15 && ll[1] > 144.85 && ll[1] < 145.3) return 'mp';
+  if (km > 70) return 'regional'; if (km < 8) return 'inner';
+  if (b >= 340 || b < 25) return 'north'; if (b < 70) return 'ne'; if (b < 115) return 'east'; if (b < 160) return 'se'; if (b < 205) return 'bay'; if (b < 290) return 'west'; return 'nw';
+}
+const EV_CATS = [['Wedding', /wedd|bridal|reception|ceremony|nuptial/i], ['Engagement', /engage/i], ['Birthday', /birth|b'?day|\b\d{1,3}(st|nd|rd|th)\b|party for/i],
+  ['Work & corporate', /corporate|company|christmas|xmas|work|office|staff|launch|conference|gala|award|eofy|end of (the )?year|team|business|expo|brand|agm|club/i],
+  ['School & formal', /school|formal|\bdeb\b|debut|graduat|valedict|prom\b|year 12/i], ['Baby & family', /baby|shower|gender|christen|baptis|naming|communion|anniversar|family|reunion/i],
+  ['Cultural & religious', /diwali|eid|lunar|mitzvah|religio|church|temple|festival|cultur|holi\b|nowruz|ramadan/i]];
+const evCat = t => { const s = String(t || ''); if (!s.trim()) return 'Not stated'; const c = EV_CATS.find(([, re]) => re.test(s)); return c ? c[0] : 'Other'; };
+const boothKind = s => /trading|card/i.test(s) ? 'AI Trading Card' : /\bai\b/i.test(s) ? 'AI Printsy' : /glam/i.test(s) ? 'GLAM' : /print/i.test(s) ? 'PRINTSY' : s ? 'Other' : 'Not stated';
+// your own costs and rates, read from your invoices (last 6 months), unless you typed your own
+function bizRates() {
+  const c = bizCfg(); const since = monthKey(new Date(new Date().getFullYear(), new Date().getMonth() - 6, 1));
+  let ev = 0, fuel = 0, sup = 0, trav = 0, evRate = 0, attRate = 0;
+  sorted().slice().reverse().forEach(inv => { (inv.rows || []).forEach(r => { const k = rowCat(r); if (k === 'events' && num(r.rate)) evRate = num(r.rate); if (k === 'att' && num(r.rate)) attRate = num(r.rate); }); });
+  invoices.filter(i => workMonth(i) >= since).forEach(inv => { const b = invBreakdown(inv); ev += b.nEvents; fuel += b.fuel; sup += b.supplies; trav += b.travel; });
+  return { eventRate: c.eventRate > 0 ? c.eventRate : evRate || 150, attRate: c.attRate > 0 ? c.attRate : attRate || 30,
+    fuelJob: c.fuelJob >= 0 ? c.fuelJob : ev ? round2((fuel + trav) / ev) : 25, suppliesJob: c.suppliesJob >= 0 ? c.suppliesJob : ev ? round2(sup / ev) : 15,
+    fromInv: { ev, fuel: ev ? round2((fuel + trav) / ev) : null, sup: ev ? round2(sup / ev) : null, evRate, attRate } };
+}
+function priceOf(j, c) {
+  const k = boothKind(j.s); const h = Math.max(3, j.h || 3); const tbl = k === 'AI Trading Card' ? SK_PRICES.card : k === 'AI Printsy' ? SK_PRICES.ai : SK_PRICES[c.prices === 'full' ? 'full' : 'sale'];
+  let p = tbl[Math.min(5, Math.round(h))] + Math.max(0, Math.round((h - 5) * 2) / 2) * c.extraHour;
+  if (c.prices === 'full' && tbl === SK_PRICES.full) { const dt = new Date(j.d + 'T12:00:00'); const dw = dt.getDay(); if (dw >= 1 && dw <= 4 && dt.getMonth() !== 11) p -= 100; }
+  return p;
+}
+function costOf(j, c, R) { return { pay: R.eventRate + (j.a || 0) * R.attRate, travel: R.fuelJob, supplies: R.suppliesJob + c.prints }; }
+function bizModel() {
+  if (!bizX || !Array.isArray(bizX.jobs)) return null;
+  const c = bizCfg(), R = bizRates(), today = todayISO(); const geo = bizX.geo || {};
+  const jobs = bizX.jobs.map(j => { const ll = geo[String(j.sub || '').toLowerCase()] || null; const price = priceOf(j, c); const co = costOf(j, c, R);
+    return Object.assign({}, j, { ll: ll || null, reg: j.sub ? regionOf(ll) : 'unknown', cat: evCat(j.ev), kind: boothKind(j.s), price, cost: co.pay + co.travel + co.supplies, co, past: j.d <= today }); });
+  return { jobs, c, R, today };
+}
+const m0 = n => '$' + Math.round(Number(n) || 0).toLocaleString('en-AU');
+// group helpers
+const countBy = (arr, f) => { const m = new Map(); arr.forEach(x => { const k = f(x); m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+const sumBy = (arr, f) => arr.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+function hbars(rows, opts = {}) { // rows: [label, value, sub?, color?]
+  const max = Math.max(...rows.map(r => r[1]), 0) || 1; const fmt = opts.fmt || (v => fmtNum(v));
+  return '<ul class="bzbars">' + rows.map(([l, v, sub, col]) => '<li><span class="bzl">' + esc(l) + '</span><span class="bzt"><i style="width:' + Math.max(2, v / max * 100).toFixed(1) + '%' + (col ? ';background:' + col : '') + '"></i></span><b>' + esc(fmt(v)) + '</b>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</li>').join('') + '</ul>';
+}
+// month columns: past months solid, months still to come lighter; revenue split into costs and what is left
+function monthsSVG(ms, mode) {
+  const W = 720, H = 250, pl = 46, pr = 6, pt = 14, pb = 40; const val = m => mode === 'money' ? m.rev : m.n;
+  const max = Math.max(...ms.map(val), 0) || 1; const step = niceStep(max / 4 || 1); const top = Math.max(step * 4, step * Math.ceil(max / step)); const y = v => pt + (H - pt - pb) * (1 - v / top);
+  const bw = (W - pl - pr) / ms.length, barW = Math.min(26, bw * 0.66); let g = '';
+  for (let v = 0; v <= top + 1e-9; v += step) g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="gl"/><text x="' + (pl - 6) + '" y="' + (y(v) + 4) + '" class="yl">' + (mode === 'money' ? (v >= 1000 ? '$' + (v / 1000) + 'k' : '$' + v) : v) + '</text>';
+  ms.forEach((m, i) => { const x = pl + i * bw + (bw - barW) / 2; const lab = MONTHS[Number(m.k.slice(5)) - 1].slice(0, 3);
+    if (mode === 'money') { const cy = y(Math.min(m.cost, m.rev)); g += '<rect x="' + x + '" y="' + y(m.rev) + '" width="' + barW + '" height="' + Math.max(0, y(0) - y(m.rev)) + '" rx="3" class="' + (m.future ? 'bfut' : 'bprofit') + '"><title>' + esc(monthName(m.k) + ': ' + m0(m.rev) + ' estimated, ' + m0(m.cost) + ' costs, ' + m0(m.rev - m.cost) + ' left') + '</title></rect>' +
+        '<rect x="' + x + '" y="' + cy + '" width="' + barW + '" height="' + Math.max(0, y(0) - cy) + '" class="' + (m.future ? 'bfutc' : 'bcost') + '" pointer-events="none"/>'; }
+    else g += '<rect x="' + x + '" y="' + y(m.n) + '" width="' + barW + '" height="' + Math.max(0, y(0) - y(m.n)) + '" rx="3" class="' + (m.future ? 'bfut' : m.best ? 'bbest' : 'bjobs') + '"><title>' + esc(monthName(m.k) + ': ' + m.n + ' job' + (m.n === 1 ? '' : 's') + (m.future ? ' booked so far' : '')) + '</title></rect>' + (m.n ? '<text x="' + (x + barW / 2) + '" y="' + (y(m.n) - 4) + '" class="vl">' + m.n + '</text>' : '');
+    if (ms.length <= 14 || i % 2 === 0) g += '<text x="' + (x + barW / 2) + '" y="' + (H - pb + 15) + '" class="xl">' + lab + '</text>';
+    if (m.k.endsWith('-01') || i === 0) g += '<text x="' + (x + barW / 2) + '" y="' + (H - pb + 30) + '" class="xl yr">' + m.k.slice(0, 4) + '</text>'; });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="bizchart" role="img" aria-label="' + (mode === 'money' ? 'Estimated money per month' : 'Jobs per month') + '">' + g + '</svg>';
+}
+// map: each suburb is a dot, placed by its real position around the CBD; rings at 10, 25 and 50 km
+function mapSVG(jobs) {
+  const S2 = 380, cx = S2 / 2, cy = S2 / 2; const bySub = new Map(); jobs.filter(j => j.ll).forEach(j => { const k = j.sub; const o = bySub.get(k) || { ll: j.ll, n: 0, reg: j.reg }; o.n++; bySub.set(k, o); });
+  const pts = [...bySub.entries()]; const maxKm = Math.min(120, Math.max(30, ...pts.map(([, o]) => kmFrom(CBD, o.ll)))); const Rpx = S2 / 2 - 22;
+  const rad = km => Rpx * Math.sqrt(Math.min(km, maxKm) / maxKm); const k = 1;
+  const xy = ll => { const dx = (ll[1] - CBD[1]) * 111.32 * Math.cos(CBD[0] * Math.PI / 180), dy = (ll[0] - CBD[0]) * 110.57; const d = Math.hypot(dx, dy) || 1; const r = rad(d); return [cx + dx / d * r, cy - dy / d * r]; };
+  const maxN = Math.max(1, ...pts.map(([, o]) => o.n)); let g = '';
+  [10, 25, 50, 100].filter(r => r <= maxKm).forEach(r => { g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad(r).toFixed(1) + '" class="ring"/><text x="' + (cx + 3) + '" y="' + (cy - rad(r) - 3).toFixed(1) + '" class="ringl">' + r + ' km</text>'; });
+  g += '<text x="' + cx + '" y="12" class="compass">N</text><text x="' + (S2 - 8) + '" y="' + (cy + 4) + '" class="compass">E</text><text x="8" y="' + (cy + 4) + '" class="compass">W</text><text x="' + cx + '" y="' + (S2 - 4) + '" class="compass">S</text>';
+  pts.sort((a, b) => b[1].n - a[1].n).forEach(([sub, o]) => { const [x, y] = xy(o.ll); const r = 3.5 + 10 * Math.sqrt(o.n / maxN); const reg = REGIONS.find(r2 => r2.k === o.reg) || REGIONS[REGIONS.length - 1];
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + reg.color + '" class="dot"><title>' + esc(sub + ': ' + o.n + ' job' + (o.n === 1 ? '' : 's') + ' (' + reg.label + ')') + '</title></circle>'; });
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="5" class="cbd"/><text x="' + (cx + 8) + '" y="' + (cy + 4) + '" class="cbdl">CBD</text>';
+  return '<svg viewBox="0 0 ' + S2 + ' ' + S2 + '" class="bizmap" role="img" aria-label="Map of where jobs were, around Melbourne CBD">' + g + '</svg>';
+}
+function renderBusiness() {
+  const v = $('view'); const M = bizModel();
+  const head = '<div class="pagehead"><div><h1>Analytics</h1><p>The whole business, from every month on the run sheet' + (bizX && bizX.at ? ' · updated ' + esc((Date.now() - bizX.at) < 60e3 ? 'just now' : isAgo((Date.now() - bizX.at) / 60e3) + ' ago') : '') + '.</p></div>' + anlSwitch() + '</div>';
+  if (!M || !M.jobs.length) {
+    v.innerHTML = head + '<section class="card"><h2>Collecting your run sheet history</h2><p>Boothkeepr reads every month tab of the run sheet in the background (it takes a few minutes the first time). ' + (settings.sheetLink ? '' : 'Add your run sheet link on the Run sheet page first. ') + 'This page fills in by itself.</p><div class="actions"><button class="primary" type="button" id="bizAsk">Update now</button></div><p class="status" id="bizMsg" role="status"></p></section>';
+    wireBizAsk(); return;
+  }
+  const { jobs, c, R, today } = M; const nowD = new Date(); const ym = monthKey(nowD);
+  // period
+  const yAgo = d => { const x = new Date(d + 'T12:00:00'); x.setFullYear(x.getFullYear() - 1); return x.toISOString().slice(0, 10); };
+  const from = biz.yr === 'last12' ? yAgo(today) : biz.yr === 'all' ? '0000' : biz.yr + '-01-01', to = biz.yr === 'last12' || biz.yr === 'all' ? today : biz.yr + '-12-31';
+  const P = jobs.filter(j => j.d > from && j.d <= to && j.d <= today);
+  const prevP = biz.yr === 'last12' ? jobs.filter(j => j.d > yAgo(from) && j.d <= from) : /^\d{4}$/.test(biz.yr) ? jobs.filter(j => j.d >= (biz.yr - 1) + '-01-01' && j.d <= yAgo(to < today ? to : today)) : [];
+  const ahead = jobs.filter(j => j.d > today);
+  const rev = sumBy(P, j => j.price), cost = sumBy(P, j => j.cost), pay = sumBy(P, j => j.co.pay), travel = sumBy(P, j => j.co.travel), supplies = sumBy(P, j => j.co.supplies);
+  const fixed = c.fixed * new Set(P.map(j => j.d.slice(0, 7))).size; const profit = rev - cost - fixed;
+  // months: last 24 + what is booked for the next 6
+  const ms = []; for (let k = -23; k <= 6; k++) { const d = new Date(nowD.getFullYear(), nowD.getMonth() + k, 1); const key = monthKey(d); const mj = jobs.filter(j => j.d.slice(0, 7) === key);
+    ms.push({ k: key, n: mj.length, rev: sumBy(mj, j => j.price), cost: sumBy(mj, j => j.cost) + (mj.length ? c.fixed : 0), future: key > ym || (key === ym && false) }); }
+  const firstKey = (bizX.loaded || [])[0] || ms[0].k; const shown = ms.filter(m => m.k >= firstKey); const pastShown = shown.filter(m => !m.future);
+  const bestM = pastShown.slice().sort((a, b) => b.n - a.n)[0]; if (bestM) bestM.best = true;
+  // calendar months on average (which months are busy every year)
+  const cal = MONTHS.map((nm, i) => { const ks = [...new Set(jobs.filter(j => j.past).map(j => j.d.slice(0, 7)))].filter(k => Number(k.slice(5)) === i + 1); const n = jobs.filter(j => j.past && Number(j.d.slice(5, 7)) === i + 1).length; return [MONTH_FULL[i], ks.length ? n / ks.length : 0, ks.length ? ks.length + ' yr' + (ks.length === 1 ? '' : 's') + ' of data' : 'no data yet']; });
+  const busy = cal.slice().sort((a, b) => b[1] - a[1]); const quiet = cal.filter(x => x[2] !== 'no data yet').sort((a, b) => a[1] - b[1]);
+  const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dow = DOW.map((d, i) => [d, P.filter(j => new Date(j.d + 'T12:00:00').getDay() === i).length]);
+  const slot = t => t == null ? 'Time not set' : t < 720 ? 'Morning (before 12pm)' : t < 1020 ? 'Afternoon (12–5pm)' : t < 1200 ? 'Evening (5–8pm)' : 'Late (8pm on)';
+  const slots = ['Morning (before 12pm)', 'Afternoon (12–5pm)', 'Evening (5–8pm)', 'Late (8pm on)', 'Time not set'].map(s => [s, P.filter(j => slot(j.t) === s).length]).filter(x => x[1]);
+  const regs = REGIONS.map(r => [r.label, P.filter(j => j.reg === r.k).length, '', r.color]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const subs = countBy(P.filter(j => j.sub), j => j.sub).slice(0, 10);
+  const cats = countBy(P, j => j.cat); const kinds = countBy(P, j => j.kind); const bds = countBy(P.filter(j => j.bd), j => j.bd.toLowerCase().replace(/\b\w/g, x => x.toUpperCase())).slice(0, 6);
+  const hrs = countBy(P.filter(j => j.h), j => j.h + ' hrs').sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]));
+  const attN = P.filter(j => j.a > 0).length; const avgH = P.filter(j => j.h).length ? sumBy(P, j => j.h) / P.filter(j => j.h).length : 0;
+  const gs = P.filter(j => j.g > 0); const avgG = gs.length ? sumBy(gs, j => j.g) / gs.length : 0;
+  const distJ = P.filter(j => j.ll); const avgKm = distJ.length ? sumBy(distJ, j => kmFrom(CBD, j.ll)) / distJ.length : 0;
+  const weekends = P.filter(j => [0, 5, 6].includes(new Date(j.d + 'T12:00:00').getDay())).length;
+  const aheadRev = sumBy(ahead, j => j.price); const next90 = ahead.filter(j => j.d <= addDays(today, 90));
+  const sameAhead = jobs.filter(j => j.d > yAgo(today) && j.d <= yAgo(addDays(today, 90))).length;
+  // how is the business doing: plain sentences
+  const pc = (a, b) => b ? Math.round((a - b) / b * 100) : null; const g1 = prevP.length ? pc(P.length, prevP.length) : null;
+  const lines = [];
+  lines.push((biz.yr === 'last12' ? 'In the last 12 months' : biz.yr === 'all' ? 'Since the run sheet began' : 'In ' + biz.yr + (biz.yr == nowD.getFullYear() ? ' so far' : '')) + ' the business did <b>' + P.length + ' jobs</b>' + (g1 != null ? ', <b class="' + (g1 >= 0 ? 'up' : 'down') + '">' + (g1 >= 0 ? 'up ' : 'down ') + Math.abs(g1) + '%</b> on the year before (' + prevP.length + ')' : '') + '.');
+  lines.push('Estimated takings <b>' + m0(rev) + '</b>; after staff pay, fuel and supplies about <b>' + m0(profit) + '</b> is left (' + (rev ? Math.round(profit / rev * 100) : 0) + '%)' + (c.fixed ? '' : ', before rent, ads, insurance and equipment') + '.');
+  if (busy[0] && busy[0][1]) lines.push('Busiest time of year: <b>' + busy.slice(0, 2).filter(x => x[1]).map(x => x[0]).join(' and ') + '</b>' + (quiet[0] ? '; quietest: <b>' + quiet[0][0] + '</b>' : '') + '.');
+  if (regs[0]) lines.push('Most clients are in the <b>' + regs[0][0] + '</b> (' + Math.round(regs[0][1] / P.length * 100) + '%)' + (subs[0] ? ', top suburb <b>' + esc(subs[0][0]) + '</b> (' + subs[0][1] + ' jobs)' : '') + '.');
+  if (cats[0]) lines.push('Most common event: <b>' + esc(cats[0][0]) + '</b> (' + Math.round(cats[0][1] / P.length * 100) + '% of jobs)' + (cats[1] ? ', then ' + esc(cats[1][0].toLowerCase()) + ' (' + Math.round(cats[1][1] / P.length * 100) + '%)' : '') + '.');
+  lines.push('Already booked for the next 3 months: <b>' + next90.length + ' jobs</b>' + (sameAhead ? ' (same 3 months last year: ' + sameAhead + ')' : '') + ', about ' + m0(sumBy(next90, j => j.price)) + '.');
+  const yrs = [...new Set(jobs.map(j => j.d.slice(0, 4)))].sort();
+  const pctOf = n => P.length ? Math.round(n / P.length * 100) + '%' : '';
+  v.innerHTML = head +
+    '<div class="seg bizyr" role="group" aria-label="Period">' + [['last12', 'Last 12 months'], ...yrs.filter(y => y <= String(nowD.getFullYear())).map(y => [y, y]), ['all', 'All']].map(([k, l]) => '<button type="button" class="segbtn" data-yr="' + k + '" aria-pressed="' + (biz.yr === k) + '">' + l + '</button>').join('') + '</div>' +
+    '<section class="card bizsum"><h2>How the business is doing</h2><ul>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ul></section>' +
+    '<div class="tiles">' + tile('Jobs', fmtNum(P.length), g1 != null ? (g1 >= 0 ? '▲ ' : '▼ ') + Math.abs(g1) + '% on the year before' : 'Booth hire jobs', 'hero') + tile('Estimated takings', m0(rev), 'From Social Keepr’s ' + (c.prices === 'full' ? 'full' : 'sale') + ' prices') +
+      tile('Left after costs', m0(profit), rev ? Math.round(profit / rev * 100) + '% of takings' : '') + tile('Booked ahead', fmtNum(ahead.length) + ' jobs', '≈ ' + m0(aheadRev) + ' on the books') + '</div>' +
+    '<section class="card"><div class="cardhead"><h2>Jobs every month</h2><div class="seg" role="group" aria-label="Show"><button type="button" class="segbtn" data-mm="jobs" aria-pressed="' + (biz.mm !== 'money') + '">Jobs</button><button type="button" class="segbtn" data-mm="money" aria-pressed="' + (biz.mm === 'money') + '">Money</button></div></div>' +
+      '<div class="chartscroll">' + monthsSVG(shown, biz.mm === 'money' ? 'money' : 'jobs') + '</div>' +
+      '<p class="hint">' + (biz.mm === 'money' ? '<i class="key bprofit"></i> left after costs <i class="key bcost"></i> costs (staff, fuel, supplies) <i class="key bfut"></i> booked, still to come. ' : '<i class="key bbest"></i> busiest month <i class="key bfut"></i> booked so far, still to come. ') + 'Tap a bar for the numbers.</p></section>' +
+    '<div class="twocol">' +
+      '<section class="card"><h2>Where clients are</h2>' + (distJ.length ? '<div class="mapwrap">' + mapSVG(P) + '</div>' : '') + hbars(regs.map(r => [r[0], r[1], pctOf(r[1]), r[3]])) +
+        '<p class="hint">' + (avgKm ? 'Jobs are on average ' + Math.round(avgKm) + ' km from the CBD. ' : '') + (P.some(j => j.reg === 'unknown') ? 'Grey: suburbs not placed on the map yet (more are added every few hours).' : '') + '</p></section>' +
+      '<section class="card"><h2>Top suburbs</h2>' + (subs.length ? hbars(subs.map(([s, n]) => [s, n, pctOf(n)])) : '<p class="empty">No suburbs on the run sheet.</p>') + '</section>' +
+    '</div>' +
+    '<div class="twocol">' +
+      '<section class="card"><h2>Busy months, every year</h2>' + hbars(cal.map(([m, n, sub]) => [m, Math.round(n * 10) / 10, sub]), { fmt: v => (Math.round(v * 10) / 10) + ' avg' }) + '<p class="hint">Average jobs in that month across the years on the run sheet.</p></section>' +
+      '<section class="card"><h2>Days and times</h2>' + hbars(dow) + '<p class="hint">' + pctOf(weekends) + ' of jobs are Friday to Sunday.</p>' + hbars(slots) + '</section>' +
+    '</div>' +
+    '<div class="twocol">' +
+      '<section class="card"><h2>Kinds of event</h2>' + hbars(cats.map(([k2, n]) => [k2, n, pctOf(n)])) + '</section>' +
+      '<section class="card"><h2>Booths and backdrops</h2>' + hbars(kinds.map(([k2, n]) => [k2, n, pctOf(n), k2 === 'GLAM' ? 'var(--glam)' : k2 === 'PRINTSY' ? 'var(--printsy)' : ''])) +
+        (bds.length ? '<h3 class="sub3">Most booked backdrops</h3>' + hbars(bds) : '') + '</section>' +
+    '</div>' +
+    '<div class="tiles">' + tile('Average booking', avgH ? fmtNum(Math.round(avgH * 10) / 10) + ' hrs' : '–', hrs.map(([h, n]) => h + ': ' + n).slice(0, 3).join(' · ')) + tile('With an attendant', pctOf(attN) || '0%', attN + ' of ' + P.length + ' jobs') +
+      tile('Guests per event', avgG ? fmtNum(Math.round(avgG)) : '–', gs.length ? 'from ' + gs.length + ' jobs with a number' : 'not on the run sheet') + tile('Average job', m0(P.length ? rev / P.length : 0), 'Takings per booking') + '</div>' +
+    '<div class="twocol">' +
+      '<section class="card"><h2>Where the money goes</h2>' + hbars([['Staff pay', pay, pctOfMoney(pay, rev), '#7c3aed'], ['Fuel & travel', travel, pctOfMoney(travel, rev), '#0f8a8f'], ['Albums, prints & supplies', supplies, pctOfMoney(supplies, rev), '#e08a00'], ...(fixed ? [['Other monthly costs', fixed, pctOfMoney(fixed, rev), '#64748b']] : []), ['Left over', Math.max(0, profit), pctOfMoney(profit, rev), '#16a34a']], { fmt: m0 }) +
+        '<p class="hint">Staff pay counts ' + m0(R.eventRate) + ' a job plus ' + m0(R.attRate) + ' an hour when an attendant stays. Fuel ' + m0(R.fuelJob) + ' and supplies ' + m0(R.suppliesJob) + ' a job come from your own invoices.</p></section>' +
+      '<section class="card"><h2>How these numbers are worked out</h2>' + bizAssumptions(c, R) + '</section>' +
+    '</div>' +
+    '<p class="hint bizfoot">Takings are estimates from the prices on socialkeepr.com.au (sale: Printsy/Glam $500 for 3 hrs, $550 for 4, $595 for 5; full: $799, $899, $999; AI booths $999 and up), not the business’s real books. Run sheet read: ' + (bizX.loaded || []).length + ' months' + ((bizX.failed || []).length ? ' (' + bizX.failed.length + ' could not be read last time)' : '') + '. <button type="button" class="linkish" id="bizAsk">Update now</button> <span id="bizMsg" class="status" role="status"></span></p>';
+  v.querySelectorAll('[data-yr]').forEach(b => b.addEventListener('click', () => { biz.yr = b.dataset.yr; renderBusiness(); }));
+  v.querySelectorAll('[data-mm]').forEach(b => b.addEventListener('click', () => { biz.mm = b.dataset.mm; renderBusiness(); }));
+  wireAnlSwitch(); wireBizAsk(); wireBizAssumptions();
+  const cs = v.querySelector('.chartscroll'); if (cs) cs.scrollLeft = cs.scrollWidth;
+}
+const pctOfMoney = (a, b) => b ? Math.round(a / b * 100) + '%' : '';
+function bizAssumptions(c, R) {
+  const f = (id, label, val, hint, step) => '<label class="f">' + label + '<input id="' + id + '" type="number" inputmode="decimal" min="0" step="' + (step || 1) + '" value="' + esc(val) + '">' + (hint ? '<small class="hint">' + hint + '</small>' : '') + '</label>';
+  return '<div class="fields">' +
+    '<label class="f">Prices to use<select id="bzPrices" class="sel"><option value="sale"' + (c.prices !== 'full' ? ' selected' : '') + '>Sale prices (home page, 40% off)</option><option value="full"' + (c.prices === 'full' ? ' selected' : '') + '>Full prices (pricing page, $100 off Mon–Thu)</option></select></label>' +
+    f('bzExtra', 'Each hour past 5 ($)', c.extraHour) + f('bzEvent', 'Staff pay per job ($)', c.eventRate > 0 ? c.eventRate : '', 'Blank = from your invoices (' + m0(R.fromInv.evRate || 150) + ')') + f('bzAtt', 'Attendant pay per hour ($)', c.attRate > 0 ? c.attRate : '', 'Blank = from your invoices (' + m0(R.fromInv.attRate || 30) + ')') +
+    f('bzFuel', 'Fuel & travel per job ($)', c.fuelJob >= 0 ? c.fuelJob : '', 'Blank = your average (' + (R.fromInv.fuel != null ? m0(R.fromInv.fuel) : 'no invoices yet') + ')', 0.01) + f('bzSup', 'Albums & pens per job ($)', c.suppliesJob >= 0 ? c.suppliesJob : '', 'Blank = your average (' + (R.fromInv.sup != null ? m0(R.fromInv.sup) : 'no invoices yet') + ')', 0.01) +
+    f('bzPrints', 'Print paper & ink per job ($)', c.prints, 'A guess: change it if you know') + f('bzFixed', 'Other costs per month ($)', c.fixed, 'Rent, ads, insurance, equipment') +
+    '</div><div class="actions"><button class="secondary" type="button" id="bzSave">Save</button><button class="linkish" type="button" id="bzReset">Back to defaults</button></div>';
+}
+function wireBizAssumptions() {
+  if (!$('bzSave')) return; const n = (id, blank) => { const v = $(id).value.trim(); return v === '' ? blank : Math.max(0, Number(v) || 0); };
+  $('bzSave').addEventListener('click', () => { settings.biz = { prices: $('bzPrices').value === 'full' ? 'full' : 'sale', extraHour: n('bzExtra', 100), prints: n('bzPrints', 30), fixed: n('bzFixed', 0), eventRate: n('bzEvent', 0), attRate: n('bzAtt', 0), fuelJob: n('bzFuel', -1), suppliesJob: n('bzSup', -1) }; saveSettings(); renderBusiness(); });
+  $('bzReset').addEventListener('click', () => { settings.biz = Object.assign({}, BIZ_DEF); saveSettings(); renderBusiness(); });
+}
+function wireBizAsk() { const b = $('bizAsk'); if (!b) return; b.addEventListener('click', () => { if (mode !== 'cloud') { $('bizMsg').textContent = 'Sign in first: the reminder service collects these numbers.'; return; } settings.bizAsk = Date.now(); saveSettings(); $('bizMsg').className = 'status ok'; $('bizMsg').textContent = 'Asked for fresh numbers. They arrive within about 10 minutes.'; b.disabled = true; }); }
+function anlSwitch() { return '<div class="seg anlsw" role="group" aria-label="Show"><button type="button" class="segbtn" data-anl="me" aria-pressed="' + (anl.view !== 'biz') + '">My pay</button><button type="button" class="segbtn" data-anl="biz" aria-pressed="' + (anl.view === 'biz') + '">Business</button></div>'; }
+function wireAnlSwitch() { document.querySelectorAll('[data-anl]').forEach(b => b.addEventListener('click', () => { anl.view = b.dataset.anl; store.set('anlView', anl.view); renderAnalytics(); window.scrollTo(0, 0); })); }
+
 function renderAnalytics() {
+  if (anl.view === 'biz') return renderBusiness();
   const v = $('view');
   if (!loaded) { v.innerHTML = '<div class="pagehead"><div><h1>Analytics</h1><p>Loading your invoices…</p></div></div>'; return; }
   const D = anlData(); const s = D.sum; const list = D.list;
@@ -3732,7 +3951,7 @@ function renderAnalytics() {
   const ss = sheetStats();
   const opts = sel2 => allKeys.slice().reverse().map(k => '<option value="' + k + '"' + (k === sel2 ? ' selected' : '') + '>' + monthName(k) + '</option>').join('');
   v.innerHTML = '<div class="pagehead"><div><h1>Analytics</h1><p>Your pay, broken down from your invoices for ' + esc(D.label) + '. Money is counted in the month the work was done.</p></div>' +
-    '<div class="seg" role="group" aria-label="Period">' + [['12m', '12 months'], ['fy', 'This FY'], ['all', 'All time']].map(([k, l]) => '<button type="button" class="segbtn" data-period="' + k + '" aria-pressed="' + (anl.period === k) + '">' + l + '</button>').join('') + '</div></div>' +
+    anlSwitch() + '<div class="seg" role="group" aria-label="Period">' + [['12m', '12 months'], ['fy', 'This FY'], ['all', 'All time']].map(([k, l]) => '<button type="button" class="segbtn" data-period="' + k + '" aria-pressed="' + (anl.period === k) + '">' + l + '</button>').join('') + '</div></div>' +
     (!s.n ? '<section class="card"><p class="empty">No invoices in this period yet.</p></section>' :
     '<div class="tiles">' + tile('Your pay', money(s.wage), 'Events, attendant and other work', 'hero') + tile('Paid back to you', money(s.back), 'Fuel, albums, Uber and so on') +
       tile('Per event', money(s.nEvents ? (s.events + s.att) / s.nEvents : 0), fmtNum(s.nEvents) + ' events, incl. attendant pay') + tile('Best month', best ? money(best.total) : '–', best ? monthName(best.k) : '') + '</div>' +
@@ -3755,6 +3974,7 @@ function renderAnalytics() {
     (ss.n ? '<div class="twocol"><section class="card"><h2>Booth types on the run sheet</h2>' + hbars([['GLAM', ss.style.GLAM, '#c2187f'], ['PRINTSY', ss.style.PRINTSY, '#2f6fde']].concat(ss.style.Other ? [['Other', ss.style.Other, '#8a8191']] : []), '#c2187f') + '<p class="hint">' + ss.n + ' jobs in the months loaded from the run sheet.</p></section>' +
       '<section class="card"><h2>Busiest days</h2>' + hbars([1, 2, 3, 4, 5, 6, 0].map(d => [DAYNAME[d].slice(0, 3), ss.dow[d]]), 'var(--accent)') + '</section></div>' : ''));
   // interactions
+  wireAnlSwitch();
   v.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { anl.period = b.dataset.period; anl.sel = null; renderAnalytics(); }));
   const pickCat = k => { anl.cat = anl.cat === k ? null : k; $('donutWrap').innerHTML = donutSVG(s, anl.cat); v.querySelectorAll('.legend [data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === anl.cat))); $('barsWrap').innerHTML = barsSVG(list, anl.sel); wireBars(); wireDonut(); };
   const wireDonut = () => v.querySelectorAll('#donutWrap .dseg').forEach(c => { c.addEventListener('click', () => pickCat(c.dataset.cat)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCat(c.dataset.cat); } }); });
