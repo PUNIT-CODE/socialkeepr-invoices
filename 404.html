@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X8qsSck/B12bEjVu2xiR0yrkljIPPfyIaHTyMQksfA0=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2jL0DTgZ6pYmWVy9pP+j49wNtLonkrDIG14cVwxwNhQ=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -701,6 +701,8 @@ html.camopen, html.camopen body { overflow: hidden; }
 .gsheet td.c-att small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 .gsheet tr.att > td { background-image: linear-gradient(var(--att-soft), var(--att-soft)); }
 .gsheet tr.att > td.c-n { box-shadow: inset -4px 0 0 var(--att); }
+.pwauto { display: flex; flex-direction: column; gap: 4px; } .pwauto > span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.pwauto code { font-size: 17px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: var(--field); border: 1px solid var(--line); align-self: flex-start; } .pwauto small { color: var(--muted); font-size: 12px; }
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -3802,7 +3804,7 @@ async function renderAutopilot() {
       '<div class="nrow"><label class="switch"><input type="checkbox" id="apOn"' + (c.on ? ' checked' : '') + '><span></span></label><div><b>Make my invoice automatically</b><p>Every ' + esc(day) + ' at the invoice time on the Notifications page.</p></div></div>' +
       '<label class="f">When it is ready<select id="apSend" class="sel"><option value="auto"' + (c.send === 'auto' ? ' selected' : '') + '>Send it automatically (held if anything looks wrong)</option><option value="ask"' + (c.send === 'ask' ? ' selected' : '') + '>Ask me first (one tap to send)</option></select></label>' +
       '<label class="f">Boss’s WhatsApp number<input id="apBoss" type="tel" inputmode="tel" value="' + esc(c.boss) + '" placeholder="0412 345 678"></label>' +
-      '<label class="f">Invoice link password<input id="apPw" type="text" value="' + esc(c.pw) + '"></label>' +
+      '<div class="f pwauto"><span>Invoice link password</span><code>invoice + number</code><small>e.g. invoice 41 → invoice41, set automatically</small></div>' +
       '<label class="f">Words on your CommBank screenshots<input id="apMatch" type="text" value="' + esc(c.match) + '"></label>' +
     '</div><div class="actions"><button class="primary" type="button" id="apSave">Save</button>' + (c.on ? '<button class="secondary" type="button" id="apRun">Make this week’s invoice now</button>' : '') + '</div><p class="status" id="apMsg" role="status"></p>' +
     '<p class="hint">Held instead of sent when: no photo booth events are found, a screenshot cannot be read or its shop is unknown, or the total is far from your usual weeks. You then get a notification to check it and send with one tap.</p></section>' +
@@ -3821,8 +3823,7 @@ async function renderAutopilot() {
   v.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => { const el = $(b.dataset.copy); try { navigator.clipboard.writeText(el.value).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }); } catch (e) { el.select(); } }));
   $('apSave').addEventListener('click', () => {
     const boss = $('apBoss').value.trim(); if ($('apOn').checked && !waNumber(boss)) { msg('Type your boss’s WhatsApp number (for example 0412 345 678).', 'bad'); return; }
-    if ($('apPw').value.trim().length < 4) { msg('Use a link password of at least 4 characters.', 'bad'); return; }
-    settings.autopilot = Object.assign(apCfg(), { on: $('apOn').checked, send: $('apSend').value, boss, pw: $('apPw').value.trim(), match: $('apMatch').value.trim() || AP_DEF.match }); saveSettings();
+    settings.autopilot = Object.assign(apCfg(), { on: $('apOn').checked, send: $('apSend').value, boss, match: $('apMatch').value.trim() || AP_DEF.match }); saveSettings();
     msg('Saved.', 'ok'); setTimeout(renderAutopilot, 600);
   });
   if ($('apRun')) $('apRun').addEventListener('click', () => { settings.autopilot = Object.assign(apCfg(), { runAt: Date.now() }); saveSettings(); msg('Asked for it. The invoice is made within about 10–15 minutes, and you get a notification.', 'ok'); });
@@ -3881,12 +3882,12 @@ async function robotRun() {
     await trySave(false, false);
     const inv = invoiceForWeek(ws); if (!inv) return done({ status: 'error', ws, reasons: reasons.concat('The invoice could not be saved.') });
     let rc = null; try { rc = await uploadShareFiles(inv, c.days); } catch (e) { reasons.push('The receipt photos could not be added to the link.'); }
-    const link = await makeShareLink(inv, c.pw || AP_DEF.pw, c.days, rc && rc.sh ? rc : null);
-    try { await saveLink(inv, { link, pw: c.pw || AP_DEF.pw, days: c.days, photos: rc && rc.sh ? rc.files.length : 0 }); } catch (e) {}
+    const link = await makeShareLink(inv, linkPw(inv), c.days, rc && rc.sh ? rc : null);
+    try { await saveLink(inv, { link, pw: linkPw(inv), days: c.days, photos: rc && rc.sh ? rc.files.length : 0 }); } catch (e) {}
     for (const id of used) { try { await F.deleteDoc(F.doc(cloud.col('inbox'), id)); } catch (e) {} }
     // tidy old screenshots that were never used (older than 3 weeks)
     for (const b of box) { if (!used.includes(b.id) && String(b.takenAt || '').slice(0, 10) < addDays(ws, -14)) { try { await F.deleteDoc(F.doc(cloud.col('inbox'), b.id)); } catch (e) {} } }
-    const text = 'Hi, here is my tax invoice ' + inv.no + ' for ' + weekLabel(ws) + ' (' + money(totalsOf(inv).all) + '). Receipts are in the link.\n' + link;
+    const text = 'Hi, here is my tax invoice ' + inv.no + ' for ' + weekLabel(ws) + ' (' + money(totalsOf(inv).all) + '). Receipts are in the link.\n' + link + '\nPassword: ' + linkPw(inv);
     const status = reasons.length ? 'hold' : c.send === 'ask' ? 'ask' : 'send';
     try { await F.waitForPendingWrites(cloud.fs); } catch (e) {}
     done({ status, ws, no: inv.no, total: totalsOf(inv).all, events: sm.count, receipts: (inv.rows || []).filter(r => r.receiptId).length, text, link, reasons, notes });
@@ -4191,7 +4192,10 @@ async function saveLink(inv, rec) {
   return doc;
 }
 // make (or remake) the link, with the receipt photos, and remember it
+// every invoice link's password is "invoice" + the invoice number (invoice 41 → invoice41)
+const linkPw = inv => 'invoice' + String(inv && inv.no != null ? inv.no : '').replace(/[^0-9A-Za-z-]/g, '');
 async function makeAndSaveLink(inv, pw, days, onStep) {
+  pw = linkPw(inv);
   let rc = null;
   if ((inv.rows || []).some(r => r.receiptId)) { if (onStep) onStep('Locking the receipt photos…');
     try { rc = await uploadShareFiles(inv, days, (k, n) => { if (onStep) onStep('Locking receipt photo ' + k + ' of ' + n + '…'); }); } catch (e) { rc = { failed: true }; } }
@@ -4206,21 +4210,21 @@ function wireSharePanel(inv) {
     box.innerHTML = '<div class="sharepanel"><p class="hint" style="margin:0">Loading…</p></div>';
     const saved = await loadLink(inv.no); if (!$('shareBox')) return;
     const expired = saved && saved.exp && saved.exp < Date.now(); const changed = saved && saved.sig !== linkSig(inv);
-    if (saved && saved.link) showSaved(saved, expired, changed); else showForm(store.get('sharePw', ''), 30);
+    if (saved && saved.link) showSaved(saved, expired, changed); else showForm(linkPw(inv), 30);
   });
   function form(pw, days, intro) {
     return '<p>' + (intro || 'Make a link your boss can open in any browser. They will need the password to see the invoice and download the PDF. It is saved with this invoice, so you only do this once.') + '</p>' +
-      '<div class="pwrow"><label class="f" for="shPw">Password for this link<input id="shPw" type="text" autocomplete="off" value="' + esc(pw) + '" placeholder="Choose a password"></label><label class="f" for="shDays" style="flex:0 1 150px">Link works for<select id="shDays" class="sel">' +
+      '<div class="pwrow"><div class="f pwauto"><span>Password for this link</span><code id="shPw">' + esc(linkPw(inv)) + '</code><small>Set automatically: “invoice” + the invoice number</small></div><label class="f" for="shDays" style="flex:0 1 150px">Link works for<select id="shDays" class="sel">' +
       [[7, '7 days'], [30, '30 days'], [90, '90 days'], [0, 'No expiry']].map(([v, l]) => '<option value="' + v + '"' + (Number(days) === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label><button class="primary" type="button" id="shMake">Create link</button></div>';
   }
   function showForm(pw, days, intro) {
-    $('shareBox').innerHTML = '<div class="sharepanel">' + form(pw, days, intro) + '<div id="shOut"></div><p class="hint">The invoice is locked inside the link itself. Receipt photos are locked with the same password and kept in your account until the link expires. Send the password separately from the link (for example, tell them once in person or by text).</p></div>';
-    $('shMake').addEventListener('click', () => make($('shPw').value, Number($('shDays').value)));
+    $('shareBox').innerHTML = '<div class="sharepanel">' + form(pw, days, intro) + '<div id="shOut"></div><p class="hint">The invoice is locked inside the link itself. Receipt photos are locked with the same password and kept in your account until the link expires. The password is always “invoice” + the invoice number, so your boss can open any invoice without asking.</p></div>';
+    $('shMake').addEventListener('click', () => make(linkPw(inv), Number($('shDays').value)));
   }
   async function make(pw, days) {
     const out = $('shOut') || $('shareBox').querySelector('.sharepanel');
     if (String(pw).length < 8) { $('shOut').innerHTML = '<p class="status bad">Use a password of at least 8 characters.</p>'; return; }
-    store.set('sharePw', pw); document.querySelectorAll('#shareBox button').forEach(b => { b.disabled = true; });
+    pw = linkPw(inv); document.querySelectorAll('#shareBox button').forEach(b => { b.disabled = true; });
     const step = t => { const o = $('shOut'); if (o) o.innerHTML = '<p class="status">' + esc(t) + '</p>'; };
     try { const { rec, rc } = await makeAndSaveLink(inv, pw, days, step); showSaved(rec, false, false, rc); }
     catch (e) { const o = $('shOut'); if (o) o.innerHTML = '<p class="status bad">This browser could not make the link. Try a current version of Chrome, Safari or Edge.</p>'; document.querySelectorAll('#shareBox button').forEach(b => { b.disabled = false; }); }
@@ -4244,8 +4248,8 @@ function wireSharePanel(inv) {
     $('shLink').addEventListener('focus', e => e.target.select());
     $('shCopy').addEventListener('click', () => copy(link, 'Link'));
     $('shPwCopy').addEventListener('click', () => copy(rec.pw, 'Password'));
-    if ($('shRemake')) $('shRemake').addEventListener('click', () => make(rec.pw, rec.days));
-    $('shNew').addEventListener('click', () => showForm(rec.pw, rec.days, 'Make a new link for this invoice. The old link keeps working until it expires.'));
+    if ($('shRemake')) $('shRemake').addEventListener('click', () => make(linkPw(inv), rec.days));
+    $('shNew').addEventListener('click', () => showForm(linkPw(inv), rec.days, 'Make a new link for this invoice. The old link keeps working until it expires.'));
     // Apple's share sheet (recent people, Messages, Mail, WhatsApp, AirDrop…) where the browser has one; a small menu elsewhere
     const shareText = 'Tax invoice ' + inv.no + (inv.weekStart ? ' for ' + weekLabel(inv.weekStart) : ' (' + fmtDate(inv.date) + ')') + (profile.name ? ' from ' + profile.name : '');
     const shareData = { title: 'Tax invoice ' + inv.no, text: shareText, url: link };
