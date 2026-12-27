@@ -9,6 +9,7 @@ import { syncCalendar } from './calendar.mjs';
 import { syncICloud } from './icloud.mjs';
 import { sheetExtras } from './sheetnotes.mjs';
 import { collectBiz } from './bizstats.mjs';
+import { buildWidget } from './widget.mjs';
 import crypto from 'node:crypto';
 
 const VAPID_PUBLIC = 'BL4N88QauaPsao5-d21dYEzxsA1ZJ_Tk-8j8R6XrFJeEqLfQb2qHCJWft4BPxa4Mk9KI7GF6rOyYQY7HG8IreJE';
@@ -66,6 +67,17 @@ for (const u of users.docs) {
       if (!cur.exists || cur.data().h !== h) await xr.set({ h, at: Date.now(), error: ex.error || '', jobs: ex.jobs || {} });
       if (ex.error) console.log('sheet notes:', ex.error); else { const v = Object.values(ex.jobs || {}); console.log('sheet notes: ' + v.length + ' job(s) with ' + v.reduce((n, x) => n + x.notes.length, 0) + ' note(s) and ' + v.reduce((n, x) => n + x.links.length, 0) + ' link(s)'); }
     } catch (e) { console.log('sheet notes: could not save'); }
+    // iPhone widget feed: w/{secret}, rewritten when what it shows changes (and at least every 3 hours)
+    try {
+      const tok = /^[A-Za-z0-9_-]{32,64}$/.test(String(settings.widget || '')) ? settings.widget : '';
+      const wr = ref.collection('private').doc('widget'); const ws = await wr.get(); const wd = ws.exists ? ws.data() : {}; const old = wd.tok || '';
+      if (old && old !== tok) { await db.collection('w').doc(old).delete().catch(() => {}); await wr.set({ tok: '', h: '', at: Date.now() }); }
+      if (tok) {
+        const invs = (await ref.collection('invoices').get()).docs.map(d => d.data()); const W = buildWidget({ jobs, invoices: invs, now });
+        const h = crypto.createHash('sha1').update(JSON.stringify(W)).digest('hex').slice(0, 16);
+        if (old !== tok || wd.h !== h || Date.now() - (wd.at || 0) > 3 * 3600e3) { await db.collection('w').doc(tok).set(Object.assign({ at: Date.now() }, W)); await wr.set({ tok, h, at: Date.now() }); console.log('widget: updated (' + W.jobs.length + ' upcoming job(s))'); }
+      }
+    } catch (e) { console.log('widget: could not update (' + String(e.code || e.message || 'error').slice(0, 60) + ')'); }
     // business dashboard numbers: the whole run sheet history, every 6 hours (or sooner when asked from the app)
     try {
       const br = ref.collection('private').doc('bizstats'); const bs = await br.get(); const prev = bs.exists ? bs.data() : {};

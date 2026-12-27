@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8kw4VTT6yPtZx4TDe9+GOmQVB1c1nCtbd6bwNeBndnY=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3WdafKoAcDUqAtc3r2eSUCpHIfEinHMitUG1+EqGToM=' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de https://*.googleapis.com https://apis.google.com https://*.firebaseapp.com https://www.google.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://socialkeepr-invoices.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boothkeepr: run sheet, client messages, receipts and invoices for Social Keepr photo booth technicians. Works offline.">
@@ -724,6 +724,7 @@ html.camopen, html.camopen body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { .bizmap .cbd { fill: #fff; } .bizmap .dot { stroke: #111; } }
 .bizfoot { margin-top: 10px; }
 @media (max-width: 600px) { .anlsw { margin-left: 0; } .bzbars li { grid-template-columns: minmax(80px, 40%) 1fr auto; font-size: 13px; } }
+.wgsteps { margin: 6px 0 4px; padding-left: 22px; display: grid; gap: 8px; line-height: 1.45; } .wgsteps li::marker { font-weight: 700; color: var(--accent); }
 /* ---- alignment pass ---- */
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]), .sel { min-height: 44px; }
 .items input { min-height: 40px; }
@@ -906,7 +907,8 @@ function cleanSettings(d) {
   const bz = d && d.biz && typeof d.biz === 'object' ? d.biz : null; const nn = (v, a, b, x) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : x; };
   const biz = bz ? { prices: bz.prices === 'full' ? 'full' : 'sale', extraHour: nn(bz.extraHour, 0, 2000, 100), prints: nn(bz.prints, 0, 2000, 30), fixed: nn(bz.fixed, 0, 1e6, 0), eventRate: nn(bz.eventRate, 0, 5000, 0), attRate: nn(bz.attRate, 0, 1000, 0), fuelJob: nn(bz.fuelJob, -1, 2000, -1), suppliesJob: nn(bz.suppliesJob, -1, 2000, -1) } : null;
   const bizAsk = d && typeof d.bizAsk === 'number' && isFinite(d.bizAsk) ? Math.floor(d.bizAsk) : 0;
-  return { ...(biz ? { biz } : {}), ...(bizAsk ? { bizAsk } : {}), merchants: m, sheetLink: S(d && d.sheetLink, 300), templates: tp, route, venueHours: vh, ...(notify ? { notify } : {}), ...(calendar ? { calendar } : {}), ...(autopilot ? { autopilot } : {}), routeEngine: d && d.routeEngine === 'free' ? 'free' : 'auto', mapsKey: /^[A-Za-z0-9_-]{0,60}$/.test(S(d && d.mapsKey, 60)) ? S(d && d.mapsKey, 60) : '' };
+  const widget = /^[A-Za-z0-9_-]{32,64}$/.test(S(d && d.widget, 64)) ? S(d && d.widget, 64) : '';
+  return { widget, ...(biz ? { biz } : {}), ...(bizAsk ? { bizAsk } : {}), merchants: m, sheetLink: S(d && d.sheetLink, 300), templates: tp, route, venueHours: vh, ...(notify ? { notify } : {}), ...(calendar ? { calendar } : {}), ...(autopilot ? { autopilot } : {}), routeEngine: d && d.routeEngine === 'free' ? 'free' : 'auto', mapsKey: /^[A-Za-z0-9_-]{0,60}$/.test(S(d && d.mapsKey, 60)) ? S(d && d.mapsKey, 60) : '' };
 }
 function tooBig(f, max = LIMITS.uploadBytes) { return !f || f.size > max; }
 
@@ -2571,7 +2573,7 @@ const cloud = {
   delReceipt(id) { return window.SKFB.deleteDoc(window.SKFB.doc(this.col('receipts'), id)); },
   saveProfile(p) { return window.SKFB.setDoc(this.ref('private', 'profile'), { name: S(p.name, 80), tfn: S(p.tfn, 20) }); },
   saveMember(d) { d = Object.assign({}, d); if ('name' in d) d.name = S(d.name, 40); if ('phone' in d) d.phone = S(d.phone, 20); if ('photo' in d) d.photo = safePhoto(d.photo); return window.SKFB.updateDoc(window.SKFB.doc(this.fs, 'users', this.user.uid), Object.assign({ updatedAt: new Date().toISOString() }, d)); },
-  saveSettings() { return window.SKFB.setDoc(this.ref('private', 'settings'), cleanSettings({ merchants: settings.merchants, sheetLink: sheetCfg.link, templates: settings.templates, route: settings.route, mapsKey: settings.mapsKey, venueHours: settings.venueHours, routeEngine: settings.routeEngine, notify: settings.notify, calendar: settings.calendar, autopilot: settings.autopilot, biz: settings.biz, bizAsk: settings.bizAsk })).catch(() => {}); },
+  saveSettings() { return window.SKFB.setDoc(this.ref('private', 'settings'), cleanSettings({ merchants: settings.merchants, sheetLink: sheetCfg.link, templates: settings.templates, route: settings.route, mapsKey: settings.mapsKey, venueHours: settings.venueHours, routeEngine: settings.routeEngine, notify: settings.notify, calendar: settings.calendar, autopilot: settings.autopilot, biz: settings.biz, bizAsk: settings.bizAsk, widget: settings.widget })).catch(() => {}); },
   async signOutAll() {
     const F = window.SKFB;
     const saved = await Promise.race([F.waitForPendingWrites(this.fs).then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 6000))]);
@@ -2609,8 +2611,9 @@ function renderAccount() {
       '<p class="hint" style="margin:0">Shown in the app, and later to your manager or team. The name printed on your invoices is set separately under "Your details" in each invoice.</p></div></div><p class="status" id="pfMsg" role="status"></p></section>' +
       '<section class="card"><h2>Sync</h2><p class="syncline"><i class="dot ' + (cloud.status === 'synced' ? 'paid' : 'unpaid') + '"></i>' + esc(syncText()) + '</p>' +
       '<p class="hint">Your invoices, receipts, details and run sheet link are saved to your account and show up on every phone or computer you sign in on. You can keep working with no internet; changes upload when you are back online.</p></section>' +
-      bioSectionHTML() + '<section class="card"><h2>Sign out</h2><p class="hint" style="margin-top:0">Signing out erases everything from this device: invoices, receipts, your details, the run sheet copy and settings. They stay safe in your account and come back when you sign in again.</p><div class="actions" style="margin-top:10px"><button class="secondary" type="button" id="acOut">Sign out</button></div></section>' + iconChoiceHTML();
+      widgetSectionHTML() + bioSectionHTML() + '<section class="card"><h2>Sign out</h2><p class="hint" style="margin-top:0">Signing out erases everything from this device: invoices, receipts, your details, the run sheet copy and settings. They stay safe in your account and come back when you sign in again.</p><div class="actions" style="margin-top:10px"><button class="secondary" type="button" id="acOut">Sign out</button></div></section>' + iconChoiceHTML();
     setTimeout(wireIconChoice); setTimeout(wireBioSection);
+    wireWidgetSection();
     $('acOut').addEventListener('click', async () => { $('acOut').disabled = true; const done = await cloud.signOutAll(); if (!done && $('acOut')) $('acOut').disabled = false; });
     const pmsg = (t, k) => { $('pfMsg').className = 'status ' + (k || ''); $('pfMsg').textContent = t; };
     $('pfSave').addEventListener('click', async () => { const n = $('pfName').value.trim(); if (!n) { pmsg('Type a username first.', 'bad'); return; }
@@ -2635,6 +2638,52 @@ function renderAccount() {
   $('acForm').addEventListener('submit', e => { e.preventDefault(); run(() => F.signInWithEmailAndPassword(cloud.auth, $('acEmail').value.trim(), $('acPw').value)); });
   $('acNew').addEventListener('click', () => run(async () => { const c = await F.createUserWithEmailAndPassword(cloud.auth, $('acEmail').value.trim(), $('acPw').value); if (profile.name) await F.updateProfile(c.user, { displayName: profile.name }); }));
   $('acReset').addEventListener('click', () => { const em = $('acEmail').value.trim(); if (!em) { say('Type your email first, then press "Forgot password?".', 'bad'); return; } run(async () => { await F.sendPasswordResetEmail(cloud.auth, em); say('Check your email for a link to set a new password.', 'ok'); }); });
+}
+
+// ---- iPhone widgets (Scriptable) ----
+// The reminder service writes a small feed to w/{secret}; the widget script on the phone reads it with that secret.
+let widgetScript = '';
+function widgetFeedUrl(tok) { return 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_CONFIG.projectId + '/databases/(default)/documents/w/' + tok + '?key=' + FIREBASE_CONFIG.apiKey; }
+async function loadWidgetScript() {
+  if (!settings.widget) return ''; try { const t = await (await fetch('widget/boothkeepr-widget.js', { cache: 'no-cache' })).text();
+    widgetScript = t.replace("'%%FEED%%'", JSON.stringify(widgetFeedUrl(settings.widget))).replace("'%%APP%%'", JSON.stringify(SHARE_BASE)); } catch (e) { widgetScript = ''; } return widgetScript;
+}
+function widgetSectionHTML() {
+  const on = !!settings.widget;
+  const steps = [
+    'Get <b>Scriptable</b> (free) from the App Store: <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">open the App Store</a>.',
+    'Tap <b>Copy widget script</b> below.',
+    'Open Scriptable and tap <b>+</b> (top right). Tap the empty page, tap <b>Paste</b>. Tap the name at the top (“Untitled Script”), type <b>Boothkeepr</b>, then tap <b>Done</b>.',
+    'Tap the <b>Boothkeepr</b> script once and pick a size to see a preview.',
+    '<b>Home Screen:</b> touch and hold an empty spot until the apps jiggle, tap <b>Edit</b> (top left) › <b>Add Widget</b> › search <b>Scriptable</b> › swipe to the size you want › <b>Add Widget</b>. Then touch and hold the new widget › <b>Edit Widget</b> › <b>Script</b> › <b>Boothkeepr</b>.',
+    '<b>Lock Screen (optional):</b> touch and hold the Lock Screen › <b>Customize</b> › <b>Lock Screen</b> › tap the box under the clock › <b>Scriptable</b> › pick the long one or the round one › tap it › <b>Script</b> › <b>Boothkeepr</b>. The line above the clock works the same way.'];
+  return '<section class="card" id="wgCard"><h2>iPhone widgets</h2>' +
+    '<p class="hint" style="margin-top:0">Your next job with a countdown, GLAM and attendant tags, the rest of your week, and money waiting to be paid, right on your Home Screen and Lock Screen. Updates by itself.</p>' +
+    (on ? '<ol class="wgsteps">' + steps.map(x => '<li>' + x + '</li>').join('') + '</ol>' +
+      '<div class="actions"><button class="primary" type="button" id="wgCopy" disabled>Copy widget script</button><button class="secondary" type="button" id="wgShare" disabled>Share…</button><button class="linkish" type="button" id="wgOff">Turn off</button></div>' +
+      '<p class="hint">Sizes: small (next job), medium (next job and your week), large (next 5 jobs and money). The script holds a private code for your widget, so don’t send it to anyone. If you think someone has it, tap Turn off, then turn it on again and copy the new script.</p>'
+      : '<div class="actions"><button class="primary" type="button" id="wgOn">Turn on iPhone widgets</button></div>') +
+    '<p class="status" id="wgMsg" role="status"></p></section>';
+}
+function wireWidgetSection() {
+  const msg = (t, c) => { if ($('wgMsg')) { $('wgMsg').className = 'status ' + (c || ''); $('wgMsg').textContent = t; } };
+  if ($('wgOn')) $('wgOn').addEventListener('click', () => {
+    if (mode !== 'cloud') { msg('Sign in first: the widget gets its numbers from your account.', 'bad'); return; }
+    settings.widget = b64u.enc(crypto.getRandomValues(new Uint8Array(32))).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 43); saveSettings(); render();
+    setTimeout(() => { const c = $('wgCard'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+  });
+  if ($('wgOff')) $('wgOff').addEventListener('click', async () => {
+    if (!(await confirmBox('Turn off the iPhone widgets?', 'The widgets on your phone will stop updating and show “Widget turned off”. You can turn them on again any time (you will need to copy the new script).', 'Turn off', 'Keep them on'))) return;
+    settings.widget = ''; widgetScript = ''; saveSettings(); render();
+  });
+  if ($('wgCopy')) loadWidgetScript().then(t => { if (!$('wgCopy')) return; if (!t) { msg('Could not load the widget script. Check your connection and open this page again.', 'bad'); return; }
+    $('wgCopy').disabled = false; if ($('wgShare')) $('wgShare').disabled = !navigator.share;
+    msg('Ready. Your widget starts showing jobs within 10 minutes of turning it on.', 'ok'); });
+  if ($('wgCopy')) $('wgCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(widgetScript); msg('Copied. Now open Scriptable and paste it (step 3).', 'ok'); }
+    catch (e) { msg('Could not copy here. Tap Share… and choose Copy instead.', 'bad'); }
+  });
+  if ($('wgShare')) $('wgShare').addEventListener('click', async () => { try { await navigator.share({ text: widgetScript }); } catch (e) {} });
 }
 function avatarHTML(size) {
   const mb = (cloud && cloud.member) || {}; const label = (mb.name || (cloud.user && cloud.user.email) || '?').trim();
